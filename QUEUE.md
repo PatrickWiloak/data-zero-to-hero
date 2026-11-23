@@ -67,3 +67,66 @@ Add short, exam-oriented sections to the existing DP-300 notes (do not create ne
 - `grep -qF 'Elastic Jobs' exams/azure/dp-300/notes/sql-deployment-management.md`
 - `grep -qF 'Log Shipping' exams/azure/dp-300/notes/sql-deployment-management.md`
 - `grep -qF 'Database Watcher' exams/azure/dp-300/notes/database-administration-overview.md`
+
+## Q-003: Concept page - reading a query plan in five minutes
+
+- status: approved
+- added: 2026-11-23
+- source: TODO.md line "Next concept candidates (backup/PITR done 2026-11-07): Query plans, Spark shuffles and skew, and semantic layers now have long-form pages under `resources/troubleshooting/` and `resources/architecture-patterns/`; a 5-minute concept page each would still help."
+- allow: `learn/concepts/reading-a-query-plan.md`, `learn/concepts/README.md`, `learn/README.md`, `README.md`
+
+### Spec
+
+Create `learn/concepts/reading-a-query-plan.md`, a 5-to-9-minute concept page in the house style of `learn/concepts/backup-and-point-in-time-restore.md` (front matter with `last-updated: 2026-11-23`, `applies-to`, `difficulty`, `reading-time`; an H1; a `> **N-minute read. ...**` tagline; "The one-line answer"; a small worked example; "Common mistakes"; "Official docs"; "What to look at next"; and a `## Check yourself` section of 3-4 questions with `<details markdown="1">` answers, as in `learn/concepts/warehouse-cost-control.md`). Content: what a plan is (the optimizer's chosen steps), estimated versus actual plan, how to read one bottom-up (scan, join, aggregate, sort), the few node types a beginner must recognise (sequential/full scan versus index scan, nested loop, hash join, merge join, sort, spill), estimated rows versus actual rows as the first thing to compare, and a runnable PostgreSQL example using `EXPLAIN (ANALYZE, BUFFERS)` on a small table created in the page with `generate_series`, showing a before/after of adding an index. State on the page that the sample was or was not run. Cite the PostgreSQL EXPLAIN documentation (postgresql.org/docs/current/sql-explain.html and using-explain.html) for the facts.
+
+What already exists and what this adds: `resources/troubleshooting/slow-sql-query-diagnosis.md` (its `## Step 2: Read the plan`, line 62, is a troubleshooting procedure for people already debugging), `learn/concepts/sql-joins-explained.md:192` ("You write *what* to join; the planner decides *how*. The three algorithms you will see in a query plan:") and `learn/concepts/indexes-explained.md:109` (planner skips a useless index) each touch plans in passing, and `learn/glossary.md:81` defines the query planner in one line. No page teaches plan reading from first principles. Link to the troubleshooting page and the two concept pages as "What to look at next" rather than repeating them.
+
+Also add one row to the "SQL and databases" table in `learn/concepts/README.md` after the Indexes row, and run `python3 .github/scripts/check-readme-counts.py --fix` so the concept-page counts in `README.md` and `learn/README.md` update (these are the only files that script rewrites).
+
+> learn/concepts/README.md:36: | [Indexes explained](./indexes-explained.md) | A query got slow as the table grew |
+> learn/README.md:33: - **[Concepts](./concepts/)** - 29 topic pages, 5-15 min each. SQL joins, window functions, indexes, transactions and ACID, OLTP vs OLAP, replication and sharding, SQL vs NoSQL, ETL vs ELT, change data capture, batch vs streaming, windows and watermarks, queues vs streams, warehouses vs lakes vs lakehouses, modeling and slowly changing dimensions, dbt, file formats and partitioning, pipelines and orchestration, quality, governance, data contracts, vector databases, eventual consistency.
+> resources/troubleshooting/slow-sql-query-diagnosis.md:62: ## Step 2: Read the plan
+> learn/glossary.md:81: <a id="term-query-planner-optimizer"></a>**Query planner (optimizer)** - The part of the database that turns SQL into an execution plan, choosing join order, algorithms and indexes from table statistics.
+
+### Done when
+
+- `test -f learn/concepts/reading-a-query-plan.md`
+- `grep -qF 'EXPLAIN (ANALYZE, BUFFERS)' learn/concepts/reading-a-query-plan.md`
+- `grep -qF '## Check yourself' learn/concepts/reading-a-query-plan.md`
+- `grep -qF '(./reading-a-query-plan.md)' learn/concepts/README.md`
+- `python3 .github/scripts/check-readme-counts.py --check`
+- `python3 .github/scripts/check-internal-links.py`
+- `python3 .github/scripts/check-code-fences.py`
+- `bash .github/scripts/validate-frontmatter.sh`
+
+## Q-004: Concept page - Spark shuffles and data skew in five minutes
+
+- status: approved
+- added: 2026-11-23
+- source: TODO.md line "Next concept candidates (backup/PITR done 2026-11-07): Query plans, Spark shuffles and skew, and semantic layers now have long-form pages under `resources/troubleshooting/` and `resources/architecture-patterns/`; a 5-minute concept page each would still help."
+- allow: `learn/concepts/spark-shuffles-and-skew.md`, `learn/concepts/README.md`, `learn/README.md`, `README.md`
+- after: Q-003
+
+### Spec
+
+Create `learn/concepts/spark-shuffles-and-skew.md`, a concept page in the house style of `learn/concepts/backup-and-point-in-time-restore.md` (front matter with `last-updated: 2026-11-23`, `applies-to`, `difficulty`, `reading-time`; H1; a `> **N-minute read. ...**` tagline; "The one-line answer"; a small example; "Common mistakes"; "Official docs"; "What to look at next"; and a `## Check yourself` section of 3-4 questions with `<details markdown="1">` answers, as in `learn/concepts/warehouse-cost-control.md`). Content: why a distributed engine moves data between workers (a shuffle: wide transformations such as joins, groupBy, distinct), why shuffles cost network, disk and time, what skew is (one key holds most rows so one task runs long while the rest idle), how to spot it (one straggler task in the Spark UI stage page, uneven task durations), and the three standard levers with a decision rule for each: broadcast the small side of a join, adaptive query execution skew-join handling, and salting a hot key. Include a small PySpark example showing a broadcast join (`from pyspark.sql.functions import broadcast`) and a salted aggregation; say on the page whether it was run. Cite the Apache Spark documentation (spark.apache.org: SQL performance tuning page for broadcast hints and adaptive query execution) for facts.
+
+What already exists and what this adds: `resources/troubleshooting/spark-job-performance.md` (`## Problem 1: Too much shuffle`, line 67, and `## Problem 2: Data skew`, line 92) is a long diagnosis guide; `learn/concepts/sql-joins-explained.md:200` mentions broadcast versus shuffle in one paragraph; `learn/concepts/window-functions-explained.md:172` mentions shuffles for PARTITION BY. No concept page explains shuffle and skew from the ground up for a reader who has not yet hit the problem. Do not copy the troubleshooting guide: link to it under "What to look at next".
+
+Also add one row to the "Analytics and modeling" table in `learn/concepts/README.md` after the File formats row, and run `python3 .github/scripts/check-readme-counts.py --fix` so the concept-page counts in `README.md` and `learn/README.md` update (these are the only files that script rewrites). Q-003 is `after` this item's predecessor only because both edit the same count line; if Q-003 has landed the count will already include it.
+
+> learn/concepts/README.md:54: | [File formats and partitioning](./file-formats-and-partitioning.md) | A query is slow or a warehouse bill is high |
+> learn/README.md:33: - **[Concepts](./concepts/)** - 29 topic pages, 5-15 min each. SQL joins, window functions, indexes, transactions and ACID, OLTP vs OLAP, replication and sharding, SQL vs NoSQL, ETL vs ELT, change data capture, batch vs streaming, windows and watermarks, queues vs streams, warehouses vs lakes vs lakehouses, modeling and slowly changing dimensions, dbt, file formats and partitioning, pipelines and orchestration, quality, governance, data contracts, vector databases, eventual consistency.
+> resources/troubleshooting/spark-job-performance.md:92: ## Problem 2: Data skew
+> learn/concepts/sql-joins-explained.md:200: In a distributed warehouse (BigQuery, Snowflake, Redshift, Spark) there is one more decision: **broadcast** the small table to every worker, or **shuffle** both tables across the network by join key. Shuffles are where large joins spend their time and money. Joining a huge fact to small dimensions, which is what a star schema does, is cheap precisely because the dimensions can be broadcast.
+
+### Done when
+
+- `test -f learn/concepts/spark-shuffles-and-skew.md`
+- `grep -qF 'broadcast(' learn/concepts/spark-shuffles-and-skew.md`
+- `grep -qF '## Check yourself' learn/concepts/spark-shuffles-and-skew.md`
+- `grep -qF '(./spark-shuffles-and-skew.md)' learn/concepts/README.md`
+- `python3 .github/scripts/check-readme-counts.py --check`
+- `python3 .github/scripts/check-internal-links.py`
+- `python3 .github/scripts/check-code-fences.py`
+- `bash .github/scripts/validate-frontmatter.sh`
