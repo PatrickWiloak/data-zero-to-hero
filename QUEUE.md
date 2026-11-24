@@ -130,3 +130,35 @@ Also add one row to the "Analytics and modeling" table in `learn/concepts/README
 - `python3 .github/scripts/check-internal-links.py`
 - `python3 .github/scripts/check-code-fences.py`
 - `bash .github/scripts/validate-frontmatter.sh`
+
+## Q-005: Concept page - semantic layers (one definition of a metric) in five minutes
+
+- status: approved
+- added: 2026-11-24
+- source: TODO.md line 29 "Next concept candidates (backup/PITR done 2026-11-07): Query plans, Spark shuffles and skew, and semantic layers now have long-form pages under `resources/troubleshooting/` and `resources/architecture-patterns/`; a 5-minute concept page each would still help."
+- allow: `learn/concepts/semantic-layers-explained.md`, `learn/concepts/README.md`, `learn/README.md`, `README.md`
+- after: Q-004
+
+### Spec
+
+Create `learn/concepts/semantic-layers-explained.md`, a 5-to-9-minute concept page in the house style of `learn/concepts/backup-and-point-in-time-restore.md` (front matter with `last-updated: 2026-11-24`, `applies-to`, `difficulty`, `reading-time`; H1; a `> **N-minute read. ...**` tagline; "The one-line answer"; a small worked example; "Common mistakes"; "Official docs"; "What to look at next"; and a `## Check yourself` section of 3-4 questions with `<details markdown="1">` answers, as in `learn/concepts/warehouse-cost-control.md`). Content for a reader who has not yet seen two dashboards disagree: the problem (two teams compute "revenue" in two BI tools and get two numbers), what a semantic layer holds (metrics, dimensions, joins, grain, access rules defined once), where it can live (in the BI tool, in the warehouse, or in a separate metrics layer that many tools query), a decision rule for when a team needs one (several consumers or tools, versus a single dashboard where a view is enough), and a small worked example: the same "net revenue" defined twice in raw SQL with different filters, then defined once as a governed view or a YAML metric definition. Say on the page whether the example was run. Do not make vendor claims about product features; for "Official docs" link only vendor documentation pages that you fetch and confirm resolve (for example the dbt semantic layer docs on docs.getdbt.com and the Looker LookML docs on cloud.google.com), or omit the vendor link.
+
+Covered elsewhere: resources/architecture-patterns/semantic-layer.md (long-form pattern: reference design, implementation options, choosing, trade-offs, failure modes, cost, production checklist), learn/concepts/data-modeling-for-analytics.md (one paragraph at line 96 naming metrics layers), learn/concepts/analytics-engineering-and-dbt.md (line 174 mentions the dbt platform semantic layer), learn/concepts/oltp-vs-olap.md (line 110 mentions semantic layers in passing), learn/glossary.md (line 205 one-line definition), resources/interview-prep/analytics-engineer-interview.md (interview questions), resources/service-comparison-bi-tools.md (BI tool comparison), topics/analytics-and-bi.md (topic hub). The long-form pattern is an architecture guide for a person designing one; no `learn/concepts/` page teaches the idea from first principles (`git ls-files learn/concepts` shows 30 files, none about semantic layers). Do not copy the pattern page: link to it, to the modeling page and to the dbt page under "What to look at next".
+
+Also add one row to the "Analytics and modeling" table in `learn/concepts/README.md` after the Warehouse cost control row, and run `python3 .github/scripts/check-readme-counts.py --fix` so the concept-page counts in `README.md` and `learn/README.md` update (these are the only files that script rewrites). It is `after` Q-004 because all three items edit the same count line; if Q-003 and Q-004 have landed the count already includes them.
+
+> learn/concepts/README.md:55: | [Warehouse cost control](./warehouse-cost-control.md) | The bill moved and nobody knows why |
+> learn/README.md:33: - **[Concepts](./concepts/)** - 29 topic pages, 5-15 min each. SQL joins, window functions, indexes, transactions and ACID, OLTP vs OLAP, replication and sharding, SQL vs NoSQL, ETL vs ELT, change data capture, batch vs streaming, windows and watermarks, queues vs streams, warehouses vs lakes vs lakehouses, modeling and slowly changing dimensions, dbt, file formats and partitioning, pipelines and orchestration, quality, governance, data contracts, vector databases, eventual consistency.
+> resources/architecture-patterns/semantic-layer.md:67: ## Why "define once" is harder than it looks
+> learn/concepts/data-modeling-for-analytics.md:96: Even with a clean star, the definition of a metric tends to live in whichever dashboard needed it first. A **semantic** or **metrics layer** (dbt's semantic layer, Cube, LookML) moves those definitions into version-controlled code that every tool reads.
+
+### Done when
+
+- `test -f learn/concepts/semantic-layers-explained.md`
+- `grep -qF '## Check yourself' learn/concepts/semantic-layers-explained.md`
+- `grep -qF '(./semantic-layers-explained.md)' learn/concepts/README.md`
+- `grep -qF '../../resources/architecture-patterns/semantic-layer.md' learn/concepts/semantic-layers-explained.md`
+- `python3 .github/scripts/check-readme-counts.py --check`
+- `python3 .github/scripts/check-internal-links.py`
+- `python3 .github/scripts/check-code-fences.py`
+- `bash .github/scripts/validate-frontmatter.sh`
