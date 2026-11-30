@@ -9,8 +9,8 @@ Working task list for **data-zero-to-hero** (Data Zero to Hero, https://data.nob
 
 ## ✍️ Content refill (loop content-refill; nobler-os docs/LOOPS.md)
 - [x] 2026-11-30 Published loop draft "Open table formats compared" to `resources/architecture-patterns/` after a fact-check against the project docs (4 fixes, CHANGELOG 2026-11-30). Not deployed: the `ship data-zero-to-hero --no-deploy` push deploys it.
-- [ ] 2026-11-29 Pat: from 11-15 the `queue-z2h-data` loop builds content items (gaps, deepening, new certs) from [QUEUE.md](QUEUE.md) on local `loop/queue-q-NNN` branches; read and land each per QUEUE.md "Landing a built item" (expires 14 days). ✏️ 2026-11-25 not yet: no `loop/queue-q-*` branch waiting (QUEUE.md items are approved or done); re-dated to the 11-29 expiry.
-- [ ] 2026-11-15 Pat: first `content-z2h-data` run (Sundays, pilot since 2026-11-13) drafts into `drafts/`, never built; publish or delete each per [drafts/README.md](drafts/README.md).
+- [x] 2026-11-29 Pat: from 11-15 the `queue-z2h-data` loop builds content items (gaps, deepening, new certs) from [QUEUE.md](QUEUE.md) on local `loop/queue-q-NNN` branches; read and land each per QUEUE.md "Landing a built item" (expires 14 days). ✏️ 2026-11-25 not yet: no `loop/queue-q-*` branch waiting (QUEUE.md items are approved or done); re-dated to the 11-29 expiry. ✅ 2026-11-30 expired with nothing to land: no loop/queue-q-* branch exists.
+- [x] 2026-11-15 Pat: first `content-z2h-data` run (Sundays, pilot since 2026-11-13) drafts into `drafts/`, never built; publish or delete each per [drafts/README.md](drafts/README.md). ✅ 2026-11-30 its drafts published; drafts/ empty.
 
 ## Split (2026-10-21)
 
