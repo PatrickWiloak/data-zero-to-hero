@@ -1,6 +1,6 @@
 ---
-last-updated: 2026-11-07
-applies-to: certification guides in this repo as of 2026-11-07
+last-updated: 2026-11-30
+applies-to: certification guides in this repo as of 2026-11-30
 difficulty: beginner
 reading-time: 7 min
 ---
@@ -17,13 +17,15 @@ If you have never written a query, start with [Data from Scratch](../learn/data-
 flowchart LR
     A[SQL and spreadsheets] --> B[DP-900 vocabulary]
     B --> C[PL-300 Power BI Data Analyst]
+    B --> H[Databricks Data Analyst Associate]
     C --> D{Next step}
+    H --> D
     D --> E[DP-600 Fabric Analytics Engineer]
     D --> F[SnowPro Core]
     D --> G[Analytics engineer roadmap]
 ```
 
-The diagram shows one main line (SQL, vocabulary, a BI tool exam) and three ways to go deeper.
+The diagram shows one main line (SQL, vocabulary, an analyst exam - PL-300 or Databricks Data Analyst Associate) and three ways to go deeper.
 
 ### Step 0 - Skills before any exam
 
@@ -35,9 +37,11 @@ The diagram shows one main line (SQL, vocabulary, a BI tool exam) and three ways
 
 [Azure Data Fundamentals (DP-900)](../exams/azure/dp-900/README.md) covers core data concepts: relational and non-relational data, analytics workloads. It is optional if you already work with data, and a gentle first exam if you do not.
 
-### Step 2 - The analyst exam: PL-300
+### Step 2 - The analyst exam: PL-300 or Databricks
 
-[Power BI Data Analyst (PL-300)](../exams/azure/pl-300/README.md) is the one analyst-tier certification in this repo. It covers preparing data, modelling it, visualizing it and managing the result. Pair it with the [BI tools comparison](./service-comparison-bi-tools.md) so you know where Power BI sits next to Looker, Tableau and the others.
+[Power BI Data Analyst (PL-300)](../exams/azure/pl-300/README.md) is the BI-tool analyst exam. It covers preparing data, modelling it, visualizing it and managing the result. Pair it with the [BI tools comparison](./service-comparison-bi-tools.md) so you know where Power BI sits next to Looker, Tableau and the others.
+
+If your team works on Databricks, take [Databricks Certified Data Analyst Associate](../exams/databricks/data-analyst-associate/README.md) instead, or as well. It is all SQL: Databricks SQL and SQL warehouses, Unity Catalog, AI/BI dashboards and alerts, and Genie.
 
 ### Step 3 - Pick a direction
 
@@ -49,7 +53,7 @@ The diagram shows one main line (SQL, vocabulary, a BI tool exam) and three ways
 
 ## What this roadmap does not cover
 
-Some analyst-focused certifications from other vendors have no guide in this repo (Databricks Data Analyst is on the [TODO](https://github.com/PatrickWiloak/data-zero-to-hero/blob/main/TODO.md) list as a candidate). This page does not recommend a cert it cannot point to.
+Some analyst-focused certifications from other vendors have no guide in this repo. This page does not recommend a cert it cannot point to.
 
 ## Build proof as you go
 

@@ -168,6 +168,8 @@ The lakehouse typically uses a medallion (multi-hop) architecture:
 - **Apache Iceberg**: Best for multi-engine environments; strongest partition evolution and hidden partitioning
 - **Apache Hudi**: Best for streaming upserts and change data capture (CDC) workloads
 
+For how each format stores metadata, commits, and handles updates, see [Open table formats compared](./open-table-formats-compared.md).
+
 **Documentation:**
 - [Delta Lake](https://docs.delta.io/index.html)
 - [Apache Iceberg](https://iceberg.apache.org/docs/latest/)
@@ -446,4 +448,5 @@ RESTORE TABLE my_table TO VERSION AS OF 3;
 **Related Guides:**
 - [Data Pipeline ETL Architecture](./data-pipeline-etl.md)
 - [Data Mesh Architecture](./data-mesh.md)
+- [Open table formats compared](./open-table-formats-compared.md) - Iceberg vs Delta Lake vs Hudi in depth
 - [Service Comparison - Databases](../service-comparison-databases.md)

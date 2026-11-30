@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [2026-11-30] - Open table formats compared; internal audit pages off the site
+
+### Added
+
+- **Architecture pattern: [open table formats compared](./resources/architecture-patterns/open-table-formats-compared.md)** (Iceberg vs Delta Lake vs Hudi; loop draft). Fact-checked against the Iceberg spec and configuration page, the Delta UniForm and storage pages, the Hudi SQL DDL and table-types pages, the Trino Delta Lake connector and the XTable site on 2026-11-30. Fixes before publishing: UniForm does not work with deletion vectors (the worked example had suggested it), Hudi's current `orderingFields` name, the DynamoDB LogStore for multi-driver S3 writes, and the Iceberg v4 spec note.
+
+### Changed
+
+- Internal audit records (`docs/content-gaps-*.md`, `docs/verification-*.md`) are no longer site pages: `exclude_docs` in `mkdocs.yml`, and `build-site.py` skips the same globs so the nav and the generated `docs/` index do not list them.
+- The data analyst roadmap now includes the Databricks Data Analyst Associate guide (shipped 2026-11-07) instead of calling it a TODO candidate.
+- README "What's inside" names every comparison, roadmap and interview guide, not half of them.
+
 ## [2026-11-25] - Site look brought in line with gitGood
 
 ### Changed
@@ -22,11 +34,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - **New cert guide: Databricks Certified Data Analyst Associate** (`exams/databricks/data-analyst-associate/`): 9 section notes in the August 2026 guide's order, fact sheet, strategy, plan, scenarios, 25-question bank, flashcards. Exam facts read from the exam page and guide on 2026-11-07; SQL that does not need Databricks was run on Spark 4.3.0 locally.
 
-- **New cert guide: Google Cloud Associate Data Practitioner** (`exams/gcp/associate-data-practitioner/`): 4 section notes in the official guide order, fact sheet, strategy, plan, scenarios, 28-question bank, flashcards. Exam facts read from the exam page and guide v1.0 on 2026-11-07. Wave 5 of [the content gaps plan](./docs/content-gaps-2026-11-07.md).
+- **New cert guide: Google Cloud Associate Data Practitioner** (`exams/gcp/associate-data-practitioner/`): 4 section notes in the official guide order, fact sheet, strategy, plan, scenarios, 28-question bank, flashcards. Exam facts read from the exam page and guide v1.0 on 2026-11-07. Wave 5 of the content gaps plan (`docs/content-gaps-2026-11-07.md`, internal).
 
 - **Wave 4 (projects, troubleshooting, topics).** Four hands-on projects, every sample run: [Debezium CDC into Iceberg](./resources/hands-on-projects/debezium-cdc-to-lakehouse.md) (PostgreSQL 17.11, Debezium 3.6.3, Kafka 4.3.1, PyIceberg 0.12.0), [Iceberg lakehouse locally](./resources/hands-on-projects/iceberg-lakehouse-local.md), [backup and restore drill](./resources/hands-on-projects/backup-and-restore-drill.md) (PITR on PostgreSQL 17.11) and a [Dagster pipeline](./resources/hands-on-projects/airflow-or-dagster-pipeline.md) (Dagster 1.13.29; the Airflow mapping is not run). Three troubleshooting guides with real output: [replication lag](./resources/troubleshooting/replication-lag.md), [deadlocks and lock waits](./resources/troubleshooting/deadlocks-and-lock-waits.md), [Kafka consumer lag](./resources/troubleshooting/kafka-consumer-lag.md). Three topic indexes: [streaming](./topics/streaming.md), [analytics and BI](./topics/analytics-and-bi.md), [data governance](./topics/data-governance.md).
 
-- **`learn/day-one/`** (new, 7 pages): README plus first SQL query, spreadsheets to SQL, a local database (DuckDB and PostgreSQL in Docker), Python and pandas (with Polars), notebooks, and CSV vs JSON vs Parquet. Every code sample was run (DuckDB 2.0.0, pandas 3.1.1, Polars 2.1.0, PostgreSQL 17.11) and the output pasted. Linked from Data from Scratch, the Learn hub and the Study Hub. Wave 1 of [the content gaps plan](./docs/content-gaps-2026-11-07.md).
+- **`learn/day-one/`** (new, 7 pages): README plus first SQL query, spreadsheets to SQL, a local database (DuckDB and PostgreSQL in Docker), Python and pandas (with Polars), notebooks, and CSV vs JSON vs Parquet. Every code sample was run (DuckDB 2.0.0, pandas 3.1.1, Polars 2.1.0, PostgreSQL 17.11) and the output pasted. Linked from Data from Scratch, the Learn hub and the Study Hub. Wave 1 of the content gaps plan (`docs/content-gaps-2026-11-07.md`, internal).
 
 ## [2026-11-04] - Dark mode by default
 

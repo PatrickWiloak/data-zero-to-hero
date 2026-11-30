@@ -32,6 +32,13 @@ copyright: >-
 docs_dir: .site-src
 site_dir: site
 
+# Internal audit and verification records (gap reviews, claim-check ledgers)
+# stay in the repo but are not site pages. Public pages must not link them.
+exclude_docs: |
+  docs/content-gaps-*.md
+  docs/verification-*.md
+  docs/VERIFICATION-*.md
+
 theme:
   name: material
   language: en

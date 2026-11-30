@@ -32,6 +32,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import importlib.util
 import json
 import os
@@ -242,9 +243,21 @@ FRONTMATTER_RE = re.compile(r"\A---\r?\n.*?\r?\n---\r?\n", re.DOTALL)
 # Staging
 # --------------------------------------------------------------------------- #
 
+def excluded_doc_patterns() -> list[str]:
+    """The `exclude_docs` globs from mkdocs.yml (internal audit records).
+
+    MkDocs would drop these pages anyway, but the generated nav and directory
+    index pages would still list them, so they are never staged at all.
+    """
+    text = BASE_CONFIG.read_text(encoding="utf-8")
+    m = re.search(r"^exclude_docs:\s*\|\s*\n((?:[ \t]+\S.*\n?)+)", text, re.MULTILINE)
+    return [line.strip() for line in m.group(1).splitlines() if line.strip()] if m else []
+
+
 def iter_source_files() -> list[Path]:
     """Every repo-relative path that should be staged."""
     found: list[Path] = []
+    excluded = excluded_doc_patterns()
     for name in ROOT_FILES + ABOUT_FILES:
         p = REPO / name
         if p.is_file():
@@ -261,6 +274,8 @@ def iter_source_files() -> list[Path]:
             )
             for fn in sorted(filenames):
                 p = Path(dirpath) / fn
+                if any(fnmatch.fnmatch(p.relative_to(REPO).as_posix(), pat) for pat in excluded):
+                    continue
                 if p.suffix.lower() in STATIC_SUFFIXES or p.suffix == ".md":
                     found.append(p)
     return found

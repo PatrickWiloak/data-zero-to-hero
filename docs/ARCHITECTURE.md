@@ -162,7 +162,9 @@ tree being restructured for MkDocs. There is no second copy of any page.
 
 1. **Stage.** Copies the content tree into `.site-src/`, mirroring the repo
    layout so relative links and `edit_uri` keep working. `.templates/` is
-   renamed to `provider-resources/` on the way in.
+   renamed to `provider-resources/` on the way in. Files matching the
+   `exclude_docs` globs in `mkdocs.yml` (internal audit records such as
+   `docs/content-gaps-*.md`) are not staged, so no nav entry or index lists them.
 2. **Render the landing page.** `.github/site/home.md` is written over the staged
    root `README.md`, which MkDocs serves as the site index. See
    [The home page is not the README](#the-home-page-is-not-the-readme).

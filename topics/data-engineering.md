@@ -77,6 +77,7 @@ The shape nearly every data platform ends up with, whatever the vendor names. Th
 - [Architecture pattern: medallion](../resources/architecture-patterns/medallion-architecture.md) - bronze, silver and gold, and what belongs in each
 - [Architecture pattern: reverse ETL](../resources/architecture-patterns/reverse-etl-operational-analytics.md) - pushing modelled data back into operational tools
 - [Architecture pattern: semantic layer](../resources/architecture-patterns/semantic-layer.md) - metrics defined once for BI, notebooks and AI
+- [Open table formats compared](../resources/architecture-patterns/open-table-formats-compared.md) - Apache Iceberg vs Delta Lake vs Apache Hudi: metadata, commits, updates, partitioning
 - [Architecture pattern: CQRS and event sourcing](https://cloud.noblerworks.com/resources/architecture-patterns/cqrs-event-sourcing/)
 - [Architecture pattern: event-driven architecture](https://cloud.noblerworks.com/resources/architecture-patterns/event-driven-architecture/)
 - [Architecture pattern: AI/ML pipeline](https://ai.noblerworks.com/build/patterns/ai-ml-pipeline/)

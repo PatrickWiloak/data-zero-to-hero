@@ -47,7 +47,7 @@ flowchart TB
 
 How each format finds its files. Iceberg walks a tree from a catalog pointer down to manifests. Delta replays an ordered log of commits. Hudi keeps a timeline of actions and groups files by record key.
 
-**Iceberg** keeps a tree. The catalog stores a pointer to the current metadata file. That file points to a manifest list for each snapshot, and the manifest list points to manifest files that list the data files with their column statistics. A commit writes new metadata and then atomically swaps the catalog's pointer. Because the table is defined by that pointer, any engine that can talk to the catalog sees the same table.
+**Iceberg** keeps a tree. The catalog stores a pointer to the current metadata file. That file points to a manifest list for each snapshot, and the manifest list points to manifest files that list the data files with their column statistics. A commit writes new metadata and then atomically swaps the catalog's pointer. Because the table is defined by that pointer, any engine that can talk to the catalog sees the same table. This is the layout of format versions 1 to 3. Version 4, still under active development in the spec as of 2026-11-30, replaces the manifest list with a single root manifest per snapshot.
 
 **Delta Lake** keeps a log. The `_delta_log` folder inside the table holds numbered JSON commit files, with periodic Parquet checkpoints so readers do not replay the whole history. A reader finds the current state by reading the latest checkpoint and the commits after it. Writers use optimistic concurrency: a commit is attempted as the next log number, and if another writer got there first, the loser checks for conflicts and retries or fails.
 
@@ -64,9 +64,9 @@ Files are immutable, so changing one row means either rewriting the file or writ
 
 How each format exposes it:
 
-- **Iceberg** has `write.delete.mode`, `write.update.mode` and `write.merge.mode` properties that choose copy-on-write or merge-on-read per operation. Merge-on-read uses delete files (position deletes and equality deletes in format version 2). The version 3 spec adds deletion vectors. Which version your engine writes depends on the engine release, so check the spec and your engine docs.
-- **Delta Lake** rewrites files by default. Deletion vectors let a delete or update mark rows as removed in a side structure instead; this is a table feature you enable, and reader support must match.
-- **Hudi** makes the choice at table creation: table type `COPY_ON_WRITE` or `MERGE_ON_READ`. Merge-on-read tables write updates to row-based log files next to the base files and need compaction to merge them.
+- **Iceberg** has `write.delete.mode`, `write.update.mode` and `write.merge.mode` properties that choose copy-on-write or merge-on-read per operation. All three default to copy-on-write. Merge-on-read needs format version 2 or later and uses delete files (position deletes and equality deletes in version 2). The version 3 spec adds binary deletion vectors. Which version your engine writes depends on the engine release, so check the spec and your engine docs.
+- **Delta Lake** rewrites files by default. Deletion vectors let a delete or update mark rows as removed in a side structure instead; this is a table feature you enable, and reader support must match. Per the Delta docs, UniForm does not work on tables with deletion vectors enabled.
+- **Hudi** makes the choice at table creation: table type `COPY_ON_WRITE` or `MERGE_ON_READ`. Merge-on-read tables write updates and deletes to log files next to the base files (row-based such as Avro, or columnar) and need compaction to merge them.
 
 Either way, merge-on-read without scheduled compaction slowly makes reads worse. Budget for the maintenance job.
 
@@ -106,7 +106,7 @@ PARTITIONED BY (event_date);
 
 Changing the partition columns later means rewriting the table. Delta's newer answer is liquid clustering, which replaces partitioning and `ZORDER` with a clustering key you can change. Its availability depends on your Delta or Databricks Runtime version, so check the docs for yours.
 
-**Hudi** partitions by a path, and records are placed by record key within it. Its Spark SQL declares the key and an ordering field:
+**Hudi** partitions by a path, and records are placed by record key within it. Its Spark SQL declares the key and one or more ordering fields (`orderingFields` in the current docs):
 
 ```sql
 -- Apache Hudi on Spark SQL
@@ -120,18 +120,18 @@ PARTITIONED BY (dt)
 TBLPROPERTIES (
   type = 'mor',
   primaryKey = 'event_id',
-  preCombineField = 'ts'
+  orderingFields = 'ts'
 );
 ```
 
-When two incoming rows share a key, the one with the larger `preCombineField` wins. That rule is built into the table definition, which is handy for out-of-order CDC. Newer Hudi releases have renamed some of these settings, so confirm the names for your version.
+When two rows share a key, Hudi keeps the version with the larger ordering value. That rule is built into the table definition, which is handy for out-of-order CDC. Older Hudi releases call this option `preCombineField` (the Hudi 1.1 release notes call that the deprecated name), and the current docs still show both names in places, so confirm the name for your version.
 
 ## Concurrency and catalogs
 
 All three use optimistic concurrency: writers do not lock, they commit and check for conflicts.
 
-- Iceberg's atomicity lives in the **catalog**. The catalog must support an atomic swap of the metadata pointer. Common choices are a Hive Metastore, a REST catalog or a cloud service. The Iceberg REST catalog spec is what lets different engines share one catalog.
-- Delta's atomicity lives in the **storage layer**: it needs the store to support atomic "put if absent" for the next log file. On stores without that, Delta needs extra coordination, which is why multi-cluster writes to S3 have needed special handling in the past. Read the storage page in the Delta docs for your store.
+- Iceberg's atomicity lives in the **catalog**. The catalog must support an atomic swap of the metadata pointer. Common choices are a Hive Metastore, a REST catalog or a cloud service. The Iceberg REST catalog spec is a common way for different engines to share one catalog.
+- Delta's atomicity lives in the **storage layer**: it needs the store to support atomic "put if absent" for the next log file. On stores without that, Delta needs extra coordination. Per the Delta storage docs, S3 does not provide mutual exclusion, so concurrent writes from more than one Spark driver need the DynamoDB-backed LogStore (marked experimental), or data can be lost. Read the storage page for your store.
 - Hudi uses a lock provider for multi-writer setups, configured separately.
 
 Two writers hitting the same files will conflict in all three. Design so that streaming jobs write to different partitions, and run compaction on a schedule that does not collide with them.
@@ -140,8 +140,8 @@ Two writers hitting the same files will conflict in all three. Design so that st
 
 The three-way choice is less final than it used to be.
 
-- Delta Lake UniForm writes Iceberg (and Hudi) metadata alongside the Delta log, so Iceberg readers can read a Delta table. See the Delta docs for supported versions and limits.
-- Apache XTable (incubating at the time of writing) translates table metadata between formats without copying data files.
+- Delta Lake UniForm writes Iceberg metadata (and, as a preview, Hudi metadata) alongside the Delta log, so Iceberg readers can read a Delta table. Per the Delta docs, those external clients are read-only, Iceberg writes need Delta Lake 3.1 or later, and UniForm does not work with deletion vectors enabled. Check the UniForm page for your version.
+- Apache XTable (still incubating at the Apache Software Foundation as of 2026-11-30, per its site) translates table metadata between formats, so the data files stay where they are.
 - Many warehouses and query engines read Iceberg natively, which is the main reason it is the safe default for a shared, multi-engine lake.
 
 Translation layers have limits (for example, not every feature maps across formats), so test the specific features you rely on, such as deletes and schema changes. For the cloud services that host these tables, see the sibling site: [Cloud Zero to Hero](https://cloud.noblerworks.com/).
@@ -160,7 +160,7 @@ flowchart TB
 
 A starting rule of thumb. Your engine's native support beats any feature list, so check what your platform supports before anything else.
 
-Worked example. A team ingests orders from Postgres through CDC into S3 and queries them from Spark and Trino. The tables update often, so they want merge-on-read. Trino and Spark must both read them, which points to Iceberg with merge-on-read set for merges, plus a nightly compaction job. If the same team were all-in on Databricks, Delta with deletion vectors would be the natural choice and Trino would read it through UniForm or a connector.
+Worked example. A team ingests orders from Postgres through CDC into S3 and queries them from Spark and Trino. The tables update often, so they want merge-on-read. Trino and Spark must both read them, which points to Iceberg with merge-on-read set for merges, plus a nightly compaction job. If the same team were all-in on Databricks, Delta with deletion vectors would be the natural choice, and Trino would read it through its Delta Lake connector, which supports deletion vectors. UniForm is not an option here, because it does not work on tables with deletion vectors enabled.
 
 ## Common mistakes
 
@@ -175,11 +175,16 @@ I did not run any of these tools for this page; the behaviour described comes fr
 ## Official docs
 
 - **[📖 Apache Iceberg: Table spec](https://iceberg.apache.org/spec/)** - metadata files, manifests, snapshots, delete files and format versions
+- **[📖 Apache Iceberg: Configuration](https://iceberg.apache.org/docs/latest/configuration/)** - `write.delete.mode`, `write.update.mode` and `write.merge.mode`
 - **[📖 Apache Iceberg: Spark DDL](https://iceberg.apache.org/docs/latest/spark-ddl/)** - `PARTITIONED BY` transforms and `ADD PARTITION FIELD`
 - **[📖 Delta Lake: Documentation](https://docs.delta.io/)** - the transaction log, deletion vectors, clustering and UniForm
+- **[📖 Delta Lake: Universal Format (UniForm)](https://docs.delta.io/latest/delta-uniform.html)** - Iceberg and Hudi reads of a Delta table, requirements and limits
+- **[📖 Delta Lake: Storage configuration](https://docs.delta.io/latest/delta-storage.html)** - the storage guarantees Delta needs, and multi-writer S3
 - **[📖 Delta Lake protocol](https://github.com/delta-io/delta/blob/master/PROTOCOL.md)** - the log, checkpoints and table features in detail
 - **[📖 Apache Hudi: Overview](https://hudi.apache.org/docs/overview)** - timeline, table types and record keys
 - **[📖 Apache Hudi: Table and query types](https://hudi.apache.org/docs/table_types)** - copy-on-write versus merge-on-read
+- **[📖 Apache Hudi: SQL DDL](https://hudi.apache.org/docs/sql_ddl)** - `primaryKey`, `orderingFields` and table type in `CREATE TABLE`
+- **[📖 Trino: Delta Lake connector](https://trino.io/docs/current/connector/delta-lake.html)** - supported Delta table features, including deletion vectors
 - **[📖 Apache XTable](https://xtable.apache.org/)** - metadata translation between table formats
 
 ## What to look at next
