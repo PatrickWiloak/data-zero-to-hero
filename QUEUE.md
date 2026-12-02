@@ -162,3 +162,34 @@ Also add one row to the "Analytics and modeling" table in `learn/concepts/README
 - `python3 .github/scripts/check-internal-links.py`
 - `python3 .github/scripts/check-code-fences.py`
 - `bash .github/scripts/validate-frontmatter.sh`
+
+## Q-006: Interview guide - data analyst (metrics, experiments, dashboard critique)
+
+- status: approved
+- added: 2026-12-02
+- source: docs/content-gaps-2026-11-25.md Wave 3 "Data analyst interview guide" (checked: 5 guides in resources/interview-prep/, none for analysts)
+- allow: `resources/interview-prep/data-analyst-interview.md`, `resources/certification-roadmap-data-analyst.md`, `topics/analytics-and-bi.md`, `README.md`
+
+### Spec
+
+Create `resources/interview-prep/data-analyst-interview.md` in the house style of `resources/interview-prep/analytics-engineer-interview.md` (front matter with `last-updated: 2026-12-02`, `difficulty`, `reading-time`; H1; short intro; a `## The typical loop` section; numbered `## Round N: ...` sections with worked questions and strong short answers; `## Questions to expect and strong short answers`; `## Practise like this`; `## Related`). Rounds to cover: (1) metrics and business cases (define a metric, pick a north-star plus guardrail metrics, diagnose "signups dropped 10 percent" by slicing by segment, channel, platform and time before guessing a cause); (2) experiments and basic statistics (A/B test setup, sample ratio, what a p-value and a confidence interval do and do not say, why peeking and many comparisons inflate false positives, practical versus statistical significance); (3) dashboard critique (given a described dashboard, name what is misleading: truncated axes, unlabelled units, mixed grains, vanity metrics, no definition of the metric); (4) SQL: a short section that links to `./sql-interview-guide.md` and does not repeat its problems; (5) stakeholders and behaviour (turning a vague request into a question, communicating an uncertain result). Keep it generic and defensive: no vendor product claims, so no vendor URL is needed. Any worked numeric example must be computed in the page and checkable by hand.
+
+Covered elsewhere: resources/interview-prep/sql-interview-guide.md (the SQL round only), resources/interview-prep/analytics-engineer-interview.md (dbt layering, tests, SCDs, a metric-definition round at line 256), resources/certification-roadmap-data-analyst.md (cert path; links the SQL guide at line 32), resources/architecture-patterns/semantic-layer.md (metric definitions), topics/analytics-and-bi.md (hub listing two interview guides). A repo search for 'A/B test', 'statistical significance', 'dashboard critique' and 'p-value' returned only exams/gcp/data-engineer notes, AWS CloudFront and ElastiCache service pages and the gap doc, none an analyst interview page.
+
+Also: link the new guide from `resources/certification-roadmap-data-analyst.md` (append it to the SQL line), add one bullet after the SQL interview bullet in `topics/analytics-and-bi.md`, add it to the `Interview prep:` list in `README.md` and change the `5 interview prep guides` bullet there to 6 with the new role added. Run `python3 .github/scripts/check-readme-counts.py --fix`; it rewrites only the interview-prep counts in `README.md`.
+
+> resources/certification-roadmap-data-analyst.md:32: - SQL: joins, grouping, window functions. See [SQL joins](../learn/concepts/sql-joins-explained.md) and [window functions](../learn/concepts/window-functions-explained.md), then the [SQL interview guide](./interview-prep/sql-interview-guide.md).
+> topics/analytics-and-bi.md:56: - [Interview: SQL](../resources/interview-prep/sql-interview-guide.md) - the query patterns analytics roles are tested on
+> README.md:146: - ✅ **5 interview prep guides** - data engineer, analytics engineer, DBA, SQL with worked problems, data modeling and pipeline design
+> README.md:196: - **Interview prep:** [Data engineer](./resources/interview-prep/data-engineer-interview.md) · [SQL](./resources/interview-prep/sql-interview-guide.md) · [Data modeling and pipeline design](./resources/interview-prep/data-modeling-system-design-interview.md) · [Analytics engineer](./resources/interview-prep/analytics-engineer-interview.md) · [DBA](./resources/interview-prep/dba-interview.md)
+
+### Done when
+
+- `test -f resources/interview-prep/data-analyst-interview.md`
+- `grep -qF '## Round 2' resources/interview-prep/data-analyst-interview.md`
+- `grep -qF './sql-interview-guide.md' resources/interview-prep/data-analyst-interview.md`
+- `grep -qF 'data-analyst-interview.md' resources/certification-roadmap-data-analyst.md`
+- `grep -qF '6 interview prep guides' README.md`
+- `python3 .github/scripts/check-readme-counts.py --check`
+- `python3 .github/scripts/check-internal-links.py`
+- `bash .github/scripts/validate-frontmatter.sh`
