@@ -1,5 +1,5 @@
 ---
-last-updated: 2026-11-30
+last-updated: 2026-12-03
 applies-to: certification guides in this repo as of 2026-11-30
 difficulty: beginner
 reading-time: 7 min
@@ -29,7 +29,7 @@ The diagram shows one main line (SQL, vocabulary, an analyst exam - PL-300 or Da
 
 ### Step 0 - Skills before any exam
 
-- SQL: joins, grouping, window functions. See [SQL joins](../learn/concepts/sql-joins-explained.md) and [window functions](../learn/concepts/window-functions-explained.md), then the [SQL interview guide](./interview-prep/sql-interview-guide.md).
+- SQL: joins, grouping, window functions. See [SQL joins](../learn/concepts/sql-joins-explained.md) and [window functions](../learn/concepts/window-functions-explained.md), then the [SQL interview guide](./interview-prep/sql-interview-guide.md) and the [data analyst interview guide](./interview-prep/data-analyst-interview.md).
 - How data is modelled for reporting: [Data modeling for analytics](../learn/concepts/data-modeling-for-analytics.md).
 - A spreadsheet, and one BI tool.
 

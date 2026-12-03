@@ -143,7 +143,7 @@ See the **[CHANGELOG](./CHANGELOG.md)** for the rolling history. Recent batches:
 - ✅ **9 architecture patterns** - data pipeline and ETL, lakehouse, medallion, CDC into a lakehouse, data mesh, streaming analytics (Lambda vs Kappa), reverse ETL, semantic layer, open table formats compared (Iceberg vs Delta vs Hudi)
 - ✅ **8 hands-on projects** - a batch data pipeline, a Kafka streaming pipeline, a star schema design, a tested dbt project, Debezium CDC into Iceberg, a local Iceberg lakehouse, a PostgreSQL backup and restore drill, and a Dagster pipeline
 - ✅ **4 certification roadmaps** - data engineer, analytics engineer, data analyst, database specialist
-- ✅ **5 interview prep guides** - data engineer, analytics engineer, DBA, SQL with worked problems, data modeling and pipeline design
+- ✅ **6 interview prep guides** - data engineer, analytics engineer, data analyst, DBA, SQL with worked problems, data modeling and pipeline design
 - ✅ **6 troubleshooting guides** - slow SQL queries, failing and late pipelines, Spark job performance, replication lag, deadlocks and lock waits, Kafka consumer lag
 - ✅ **2 migration guides** - operational database, legacy warehouse to cloud
 - ✅ **[Practice question banks](./resources/practice-questions/)** - one per certification, with explained answers
@@ -193,7 +193,7 @@ Other career paths live on the sibling sites: [cloud, DevOps and platform roadma
 - **Architecture patterns:** [Data pipeline / ETL](./resources/architecture-patterns/data-pipeline-etl.md) · [Lakehouse](./resources/architecture-patterns/lakehouse-architecture.md) · [Data mesh](./resources/architecture-patterns/data-mesh.md) · [Streaming analytics](./resources/architecture-patterns/streaming-analytics.md) · [CDC into a lakehouse](./resources/architecture-patterns/cdc-to-lakehouse.md) · [Medallion](./resources/architecture-patterns/medallion-architecture.md) · [Reverse ETL](./resources/architecture-patterns/reverse-etl-operational-analytics.md) · [Semantic layer](./resources/architecture-patterns/semantic-layer.md) · [Open table formats compared](./resources/architecture-patterns/open-table-formats-compared.md)
 - **Hands-on:** [Build a data pipeline](./resources/hands-on-projects/build-data-pipeline.md) · [Build a streaming pipeline](./resources/hands-on-projects/build-streaming-pipeline.md) · [Design a star schema](./resources/hands-on-projects/design-star-schema.md) · [Build a dbt project](./resources/hands-on-projects/build-dbt-project.md) · [Debezium CDC into a lakehouse](./resources/hands-on-projects/debezium-cdc-to-lakehouse.md) · [Iceberg lakehouse locally](./resources/hands-on-projects/iceberg-lakehouse-local.md) · [Backup and restore drill](./resources/hands-on-projects/backup-and-restore-drill.md) · [Orchestrate with Dagster](./resources/hands-on-projects/airflow-or-dagster-pipeline.md) · [Labs by certification](./resources/hands-on-projects/labs-by-cert.md)
 - **Migration:** [Database migration](./resources/migration-guides/database-migration.md) · [Warehouse to cloud](./resources/migration-guides/warehouse-to-cloud-migration.md)
-- **Interview prep:** [Data engineer](./resources/interview-prep/data-engineer-interview.md) · [SQL](./resources/interview-prep/sql-interview-guide.md) · [Data modeling and pipeline design](./resources/interview-prep/data-modeling-system-design-interview.md) · [Analytics engineer](./resources/interview-prep/analytics-engineer-interview.md) · [DBA](./resources/interview-prep/dba-interview.md)
+- **Interview prep:** [Data engineer](./resources/interview-prep/data-engineer-interview.md) · [SQL](./resources/interview-prep/sql-interview-guide.md) · [Data modeling and pipeline design](./resources/interview-prep/data-modeling-system-design-interview.md) · [Analytics engineer](./resources/interview-prep/analytics-engineer-interview.md) · [Data analyst](./resources/interview-prep/data-analyst-interview.md) · [DBA](./resources/interview-prep/dba-interview.md)
 - **Postmortems:** [GitLab database deletion, 2017](./resources/postmortem-gitlab-database-2017.md) · [Atlassian site deletion, 2022](./resources/postmortem-atlassian-site-deletion-2022.md)
 - **Troubleshooting:** [Slow SQL queries](./resources/troubleshooting/slow-sql-query-diagnosis.md) · [Failing and late pipelines](./resources/troubleshooting/failing-and-late-pipelines.md) · [Spark job performance](./resources/troubleshooting/spark-job-performance.md) · [Replication lag](./resources/troubleshooting/replication-lag.md) · [Deadlocks and lock waits](./resources/troubleshooting/deadlocks-and-lock-waits.md) · [Kafka consumer lag](./resources/troubleshooting/kafka-consumer-lag.md)
 - **Persona playlist:** [Data engineer in 1 hour](./resources/playlist-data-engineer-1hour.md)
@@ -219,7 +219,7 @@ Other career paths live on the sibling sites: [cloud, DevOps and platform roadma
 - **Hands-on projects:** 8
 - **Topic indexes:** 5
 - **Career roadmaps:** 4
-- **Interview prep guides:** 5
+- **Interview prep guides:** 6
 - **Migration guides:** 2
 - **Troubleshooting guides:** 6
 

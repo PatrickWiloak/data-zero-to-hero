@@ -1,5 +1,5 @@
 ---
-last-updated: 2026-11-07
+last-updated: 2026-12-03
 difficulty: any
 reading-time: 4 min
 ---
@@ -54,6 +54,7 @@ From raw tables to a dashboard. The modelled layer and a shared set of metric de
 - [Troubleshooting: slow SQL queries](../resources/troubleshooting/slow-sql-query-diagnosis.md) - plans, indexes, pruning
 - [Interview: analytics engineer](../resources/interview-prep/analytics-engineer-interview.md) - dbt layering, incremental models, tests, SCDs and metrics
 - [Interview: SQL](../resources/interview-prep/sql-interview-guide.md) - the query patterns analytics roles are tested on
+- [Interview: data analyst](../resources/interview-prep/data-analyst-interview.md) - metrics, A/B tests, dashboard critique and stakeholders
 
 ---
 
