@@ -165,10 +165,11 @@ Also add one row to the "Analytics and modeling" table in `learn/concepts/README
 
 ## Q-006: Interview guide - data analyst (metrics, experiments, dashboard critique)
 
-- status: approved
+- status: done
 - added: 2026-12-02
 - source: docs/content-gaps-2026-11-25.md Wave 3 "Data analyst interview guide" (checked: 5 guides in resources/interview-prep/, none for analysts)
 - allow: `resources/interview-prep/data-analyst-interview.md`, `resources/certification-roadmap-data-analyst.md`, `topics/analytics-and-bi.md`, `README.md`
+- result: 2026-12-03 loop/queue-q-006 (not pushed) - done-when + gate passed, reviewer approved: New analyst guide meets the spec, all worked numbers check out by hand, links and counts pass, only allowlisted files ch
 
 ### Spec
 
