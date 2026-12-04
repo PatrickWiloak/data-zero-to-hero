@@ -194,3 +194,48 @@ Also: link the new guide from `resources/certification-roadmap-data-analyst.md` 
 - `python3 .github/scripts/check-readme-counts.py --check`
 - `python3 .github/scripts/check-internal-links.py`
 - `bash .github/scripts/validate-frontmatter.sh`
+
+## Q-007: DP-900 guide - add Microsoft Fabric and data roles, match the study guide outline
+
+- status: approved
+- added: 2026-12-04
+- source: TODO.md line 67 "2026-12-15 Re-verify the 8 fact-sheets (DP-900, Confluent x2, GCP x2, MongoDB x3) (2026-05-03) on vendor pages" (DP-900 content only), docs/freshness.md (azure/dp-900 at 2026-05-03), Microsoft DP-900 study guide read 2026-12-04
+- allow: `exams/azure/dp-900/README.md`, `exams/azure/dp-900/fact-sheet.md`, `exams/azure/dp-900/notes/analytics-workloads-azure.md`, `exams/azure/dp-900/notes/core-data-concepts.md`
+
+### Spec
+
+Vendor pages (fetch all three before writing, and state only what they show):
+- https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900 (the skills measured; its analytics domain names "Microsoft cloud services for large-scale analytics, including Azure Databricks and Microsoft Fabric", "Microsoft cloud services for real-time analytics", and its first domain has "Identify roles and responsibilities for data workloads" for database administrators, data engineers and data analysts)
+- https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview (Fabric workloads and OneLake)
+- https://learn.microsoft.com/en-us/fabric/real-time-intelligence/overview (Real-Time hub, Eventstreams, Eventhouses, Activator)
+
+The gap: a search of `exams/azure/dp-900/` for "Microsoft Fabric", "Fabric", "Real-Time Intelligence", "Eventstream" and "Eventhouse" returns nothing, although the study guide names Microsoft Fabric. The practice question page already asks about it, so a reader meets it in questions that the guide never teaches. The two notes files also have no section on data roles (the fact sheet has a short one at line 60).
+
+Changes:
+1. `README.md` of the cert: rewrite the `## Exam Domains` section so its four domains and sub-bullets follow the study guide's current skills measured (same weights). Do not keep bullets under a domain that the study guide does not list there (for example the HDInsight, Azure Analysis Services, Azure IoT Hub and Azure Database for MariaDB bullets), and make no claim about any of those services being retired. Leave the title, `**Exam Details:**` and everything outside that section as it is.
+2. `fact-sheet.md`: rewrite `## Exam Skills Measured (Current Version)` to follow the same skills measured, and add a `### Microsoft Fabric` subsection under `## Domain 4: Analytics Workloads on Azure (25-30%)` with links to the two Fabric pages above. Do not delete the existing service sections, and do not change the frontmatter `last-updated` (the full fact-sheet re-verify stays on the TODO line).
+3. `notes/analytics-workloads-azure.md`: add a `## Microsoft Fabric` section before `## Analytics and Visualization` covering what Fabric is (a SaaS analytics platform), OneLake, the Data Factory, Data Engineering, Data Warehouse, Real-Time Intelligence and Power BI workloads in one table, and a `### Real-Time Intelligence` subsection (Real-Time hub, Eventstreams, Eventhouses queried with KQL, Activator). End with a short decision table for the exam: which of Fabric, Azure Databricks or Azure Stream Analytics fits a described need. Take each Azure Stream Analytics and Azure Databricks statement from what the existing sections of this note already say.
+4. `notes/core-data-concepts.md`: add a `## Data Roles and Responsibilities` section before `## Analytics Techniques` with a table of database administrator, data engineer and data analyst (main tasks, one example request each) and a two-line rule for telling them apart. Keep it consistent with the fact sheet's `### Data Roles and Responsibilities`.
+
+Covered elsewhere: exams/azure/dp-900/fact-sheet.md (short data roles section with links; no Fabric), resources/practice-questions/azure-data-fundamentals-dp-900.md (questions with explanations on data roles, Fabric and Real-Time Intelligence), exams/azure/dp-600/README.md (Fabric analytics engineer guide), exams/azure/dp-600/fact-sheet.md (Fabric, DP-600 depth), exams/azure/dp-600/practice-plan.md (DP-600 plan), exams/azure/dp-600/flashcards.csv (Fabric cards), exams/azure/dp-600/notes/microsoft-fabric-overview.md (long Fabric overview at DP-600 depth), exams/azure/dp-600/notes/data-engineering-fabric.md (Fabric ingestion and engineering), exams/azure/dp-600/notes/analytics-reporting-fabric.md (Fabric reporting), exams/azure/dp-600/notes/semantic-models-lifecycle-discovery.md (semantic models in Fabric), exams/azure/dp-700/README.md (Fabric data engineer guide), exams/azure/dp-700/fact-sheet.md (DP-700 facts), exams/azure/dp-700/practice-plan.md (DP-700 plan), exams/azure/dp-700/scenarios.md (Fabric scenarios), exams/azure/dp-700/flashcards.csv (Fabric cards), exams/azure/dp-700/notes/01-fabric-architecture-and-workspaces.md (Fabric architecture), exams/azure/dp-700/notes/02-ingestion-pipelines-eventstream.md (Eventstream), exams/azure/dp-700/notes/06-airflow-database-projects-rti-shortcuts.md (Real-Time Intelligence, shortcuts), exams/azure/dp-300/README.md (mentions Fabric), exams/azure/dp-300/notes/database-administration-overview.md (mentions Fabric), exams/azure/dp-300/notes/sql-deployment-management.md (SQL database in Fabric), exams/azure/dp-420/README.md (mentions Fabric), exams/azure/dp-420/fact-sheet.md (mentions Fabric), exams/azure/dp-420/notes/cosmos-db-fabric-fleets-resilience.md (Cosmos DB with Fabric), exams/azure/README.md (Azure index naming Fabric), resources/practice-questions/azure-cosmos-db-dp-420.md (Fabric in DP-420 questions), resources/practice-questions/azure-database-administrator-dp-300.md (Fabric in DP-300 questions), resources/practice-questions/azure-fabric-analytics-dp-600.md (DP-600 questions), resources/practice-questions/azure-fabric-data-engineer-dp-700.md (DP-700 questions), resources/practice-questions/README.md (lists the Fabric question sets), resources/service-comparison-bi-tools.md (Fabric among BI tools), resources/service-comparison-etl-orchestration.md (Fabric among ETL tools), resources/service-comparison-warehouses.md (Fabric among warehouses), resources/migration-guides/warehouse-to-cloud-migration.md (Fabric as a target), resources/hands-on-projects/labs-by-cert.md (lists Fabric certs), resources/architecture-patterns/medallion-architecture.md (mentions Fabric), resources/architecture-patterns/semantic-layer.md (mentions Fabric), resources/architecture-patterns/streaming-analytics.md (mentions Fabric streaming), resources/architecture-patterns/cdc-to-lakehouse.md (mentions Fabric), resources/certification-roadmap-analytics-engineer.md (Fabric cert path), topics/streaming.md (links Fabric streaming material), learn/glossary.md (mentions Fabric), learn/youtube.md (mentions Fabric), learn/concepts/warehouses-lakes-lakehouses.md (mentions Fabric), docs/content-gaps-2026-11-25.md (review notes), docs/verification-2026-11-07.md (verification ledger), CHANGELOG.md (history), docs/certs.json (cert names that include Fabric), resources/certification-roadmap-data-analyst.md (what a data analyst does), resources/interview-prep/data-analyst-interview.md (the analyst role, from an interview angle), learn/concepts/data-governance-and-catalogs.md (owner and steward roles, not the three DP-900 job roles). None of these is the DP-900 guide's own teaching text: this item adds that, at fundamentals depth, and links to the DP-600 overview note for readers who want more.
+
+> exams/azure/dp-900/README.md:16: ## Exam Domains
+> exams/azure/dp-900/README.md:63: ### 4. Describe an Analytics Workload on Azure (25-30%)
+> exams/azure/dp-900/README.md:78:   - HDInsight
+> exams/azure/dp-900/fact-sheet.md:60: ### Data Roles and Responsibilities
+> exams/azure/dp-900/fact-sheet.md:240: ## Domain 4: Analytics Workloads on Azure (25-30%)
+> exams/azure/dp-900/fact-sheet.md:542: ## Exam Skills Measured (Current Version)
+> exams/azure/dp-900/notes/analytics-workloads-azure.md:490: ## Analytics and Visualization
+> exams/azure/dp-900/notes/core-data-concepts.md:145: ## Analytics Techniques
+
+### Done when
+
+- `grep -qF 'Microsoft Fabric' exams/azure/dp-900/README.md`
+- `grep -qF '### Microsoft Fabric' exams/azure/dp-900/fact-sheet.md`
+- `grep -qF '## Microsoft Fabric' exams/azure/dp-900/notes/analytics-workloads-azure.md`
+- `grep -qF '### Real-Time Intelligence' exams/azure/dp-900/notes/analytics-workloads-azure.md`
+- `grep -qF '## Data Roles and Responsibilities' exams/azure/dp-900/notes/core-data-concepts.md`
+- `bash .github/scripts/validate-cert-structure.sh`
+- `bash .github/scripts/validate-frontmatter.sh`
+- `python3 .github/scripts/check-internal-links.py`
+- `python3 .github/scripts/check-code-fences.py`
