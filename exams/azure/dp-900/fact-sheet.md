@@ -356,6 +356,19 @@ The DP-900 exam validates foundational knowledge of core data concepts and Azure
 - Log analytics and monitoring
 - Clickstream analysis
 
+### Microsoft Fabric
+
+**[📖 What is Microsoft Fabric](https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview)** - The platform, its workloads, and OneLake
+
+**[📖 What is Real-Time Intelligence in Fabric](https://learn.microsoft.com/en-us/fabric/real-time-intelligence/overview)** - Real-Time hub, Eventstreams, Eventhouses and Activator
+
+**Key Facts:**
+- Delivered as a software-as-a-service (SaaS) analytics platform, from ingestion through to reporting
+- **OneLake**: One logical data lake per tenant, built on Azure Data Lake Storage Gen2; every workload stores and reads data there
+- **Workloads**: Data Factory, Data Engineering (Apache Spark), Data Warehouse, Data Science, Databases, Real-Time Intelligence and Power BI
+- **Real-Time Intelligence**: Real-Time hub (catalog of streaming data), Eventstreams (no-code capture and transform), Eventhouses (store time-based events, query with KQL), Activator (alerts and actions)
+- Named in the DP-900 skills measured beside Azure Databricks as a service for large-scale analytics
+
 ### Power BI
 
 **[📖 Power BI Overview](https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview)** - Business analytics service for interactive visualizations
@@ -541,35 +554,28 @@ The DP-900 exam validates foundational knowledge of core data concepts and Azure
 
 ## Exam Skills Measured (Current Version)
 
+Skills measured as of July 21, 2026, from the official study guide.
+
+**[📖 DP-900 Study Guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900)** - The current skills measured and the change log
+
 ### Describe core data concepts (25-30%)
-- Data representation formats
-- Data storage types
-- Data workload types (OLTP vs OLAP)
-- Batch and streaming data
-- Data roles and services
+- **Describe ways to represent data:** structured, semi-structured and unstructured data
+- **Identify options for data storage:** common data file formats, common data stores including databases, Azure datastores for common use cases
+- **Describe common data workloads:** transactional and analytical workloads
+- **Identify roles and responsibilities for data workloads:** database administrators, data engineers, data analysts
 
-### Describe relational data workloads (20-25%)
-- Relational data characteristics
-- Relational database concepts (normalization, keys)
-- SQL statement types (DDL, DML, DCL)
-- Azure SQL Database, Managed Instance, SQL on VMs
-- Azure Database for PostgreSQL, MySQL, MariaDB
+### Identify considerations for relational data on Azure (20-25%)
+- **Describe relational concepts:** features of relational data, normalization, common SQL statements, common database objects
+- **Describe relational Azure data services:** the Azure SQL family (Azure SQL Database, Azure SQL Managed Instance, SQL Server on Azure Virtual Machines), Azure database services for open-source database systems
 
-### Describe non-relational data workloads (15-20%)
-- Non-relational data types (key-value, document, graph, column-family)
-- Azure Cosmos DB capabilities and APIs
-- Azure Blob Storage features and tiers
-- Azure Files and Table Storage
-- Azure Data Lake Storage Gen2
+### Describe considerations for working with non-relational data on Azure (15-20%)
+- **Describe the capabilities of Azure storage:** Azure Blob storage, Azure Files, Azure Table storage
+- **Describe the capabilities and features of Azure Cosmos DB:** use cases, Azure Cosmos DB APIs
 
-### Describe analytics workloads (25-30%)
-- Data warehouse concepts
-- Data ingestion and processing
-- Azure Synapse Analytics components
-- Azure Data Factory pipelines
-- Azure Databricks and HDInsight
-- Azure Stream Analytics
-- Power BI components and workflow
+### Describe an analytics workload (25-30%)
+- **Describe common elements of large-scale analytics:** data ingestion and processing, analytical data stores, Microsoft cloud services for large-scale analytics including Azure Databricks and Microsoft Fabric
+- **Describe considerations for real-time data analytics:** batch versus streaming data, Microsoft cloud services for real-time analytics
+- **Describe data visualization in Microsoft Power BI:** capabilities of Power BI, data models in Power BI, choosing visualizations
 
 ---
 

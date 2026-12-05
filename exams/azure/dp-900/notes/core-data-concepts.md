@@ -142,6 +142,20 @@ Understanding fundamental data concepts is essential for working with data in th
 - Leverages processing power of destination system
 - Best for: Big data, flexible analysis requirements
 
+## Data Roles and Responsibilities
+
+The study guide asks you to describe the responsibilities of three roles: database administrator, data engineer and data analyst.
+
+| Role | Main tasks | Example request |
+|------|------------|-----------------|
+| **Database administrator** | Keeps databases available, secure and fast: backup and recovery, security, performance tuning, user access | "Restore the sales database to how it was at 9am, before the bad update." |
+| **Data engineer** | Builds and runs the pipelines and stores that move and prepare data: ETL pipelines, data integration, data quality, infrastructure | "Load the web logs into the data lake every night and clean them for analysis." |
+| **Data analyst** | Turns prepared data into answers: business intelligence, reporting, dashboards, data visualization | "Build a Power BI dashboard showing sales by region this quarter." |
+
+**Telling them apart:**
+- If the task protects or tunes the database itself, it's the database administrator. If it moves or prepares data, it's the data engineer.
+- If it explains the data to the business through reports and visuals, it's the data analyst.
+
 ## Analytics Techniques
 
 ### Descriptive Analytics

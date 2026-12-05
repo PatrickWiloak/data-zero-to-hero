@@ -487,6 +487,58 @@ Analytics workloads process and analyze large volumes of data to extract insight
 - Excel pivot table data source
 - Power BI data models
 
+## Microsoft Fabric
+
+The DP-900 study guide names Microsoft Fabric beside Azure Databricks as a Microsoft cloud service for large-scale analytics.
+
+**[📖 What is Microsoft Fabric](https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview)** - The platform, its workloads, and OneLake
+
+**[📖 What is Real-Time Intelligence in Fabric](https://learn.microsoft.com/en-us/fabric/real-time-intelligence/overview)** - Real-Time hub, Eventstreams, Eventhouses and Activator
+
+### What It Is
+- An analytics platform for end-to-end data work: ingestion, transformation, real-time stream processing, analytics and reporting
+- Delivered as software as a service (SaaS). You don't set up servers or clusters, and you don't need an Azure account to use it
+- All workloads share one storage layer, OneLake, so they can use the same data without copying it
+
+### OneLake
+- The single, logical data lake for the whole Fabric tenant
+- Built on Azure Data Lake Storage Gen2
+- Organized as tenant, then workspaces (like folders), then items such as lakehouses
+- Shortcuts give zero-copy access to data held elsewhere, such as Azure Data Lake Storage or Amazon S3
+
+### Workloads
+
+| Workload | What it does |
+|----------|--------------|
+| **Data Factory** | Ingest, prepare and transform data, using Power Query and many connectors |
+| **Data Engineering** | Apache Spark with notebooks and jobs for processing large datasets |
+| **Data Warehouse** | SQL data warehouse; compute is separate from storage and data is stored in Delta Lake format |
+| **Real-Time Intelligence** | Capture, store, analyze and act on data as it arrives (IoT readings, logs, clickstreams) |
+| **Power BI** | Connect to data, build interactive reports and dashboards, and share them |
+
+Fabric also has Data Science, Databases and other workloads. At DP-900 depth, the five above are the ones to know.
+
+### Real-Time Intelligence
+
+Real-Time Intelligence is the Fabric workload for data in motion. It reacts to events as they happen, rather than on a schedule.
+
+- **Real-Time hub:** A catalog of the streaming data across the organization. You find, add, explore and share streams here
+- **Eventstreams:** Collect, transform and route real-time data to destinations without writing code. They can filter, clean and aggregate events over time windows
+- **Eventhouses:** Store time-based streaming events and query them fast. You query them with KQL (Kusto Query Language), or with T-SQL in a KQL queryset
+- **Activator:** Watches data and takes an action when a condition is met, such as sending an alert or starting a pipeline
+
+A typical flow: source → Eventstream → Eventhouse → Real-Time dashboard or Power BI, with Activator raising alerts on the way.
+
+### Exam Tip: Fabric, Databricks or Stream Analytics?
+
+| If the question describes... | Pick |
+|------------------------------|------|
+| One SaaS platform where ingestion, warehousing, real-time analytics and Power BI share the same data in OneLake | **Microsoft Fabric** |
+| A collaborative Apache Spark workspace with notebooks, Delta Lake and MLflow for data engineering and machine learning | **Azure Databricks** |
+| A serverless service that runs a SQL-like query over a live stream from Event Hubs or IoT Hub, with time windows | **Azure Stream Analytics** |
+
+Want more depth? See the DP-600 [Microsoft Fabric overview](../../dp-600/notes/microsoft-fabric-overview.md).
+
 ## Analytics and Visualization
 
 ### Power BI

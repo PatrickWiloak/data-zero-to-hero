@@ -15,68 +15,58 @@ The Azure Data Fundamentals certification validates foundational knowledge of co
 
 ## Exam Domains
 
+These domains follow the skills measured as of July 21, 2026 in the official study guide.
+
+**[📖 DP-900 Study Guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-900)** - The skills measured, with the change log between versions
+
 ### 1. Describe Core Data Concepts (25-30%)
-- **Data Representation**
-  - Structured, semi-structured, and unstructured data
-  - Data formats (CSV, JSON, XML, Avro, Parquet, ORC)
-- **Data Storage Options**
-  - File storage, databases, data lakes
-  - Relational vs non-relational data stores
-- **Data Processing Solutions**
-  - Batch processing vs stream processing
-  - ETL (Extract, Transform, Load) processes
-- **Analytics Techniques**
-  - Descriptive, diagnostic, predictive, prescriptive analytics
-  - Data visualization concepts
+- **Describe ways to represent data**
+  - Features of structured data
+  - Features of semi-structured data
+  - Features of unstructured data
+- **Identify options for data storage**
+  - Common formats for data files
+  - Features of common data stores, including databases
+  - Azure datastores for common use cases
+- **Describe common data workloads**
+  - Features of transactional workloads
+  - Features of analytical workloads
+- **Identify roles and responsibilities for data workloads**
+  - Responsibilities of database administrators
+  - Responsibilities of data engineers
+  - Responsibilities of data analysts
 
 ### 2. Identify Considerations for Relational Data on Azure (20-25%)
-- **Relational Data Concepts**
-  - Tables, rows, columns, keys, indexes
-  - Normalization, relationships, constraints
-  - SQL language basics
-- **Relational Database Services on Azure**
-  - Azure SQL Database
-  - Azure SQL Managed Instance
-  - Azure SQL VM
-  - Azure Database for PostgreSQL
-  - Azure Database for MySQL
-  - Azure Database for MariaDB
-- **Data Security and Compliance**
-  - Authentication and authorization
-  - Data encryption (at rest and in transit)
-  - Compliance standards (GDPR, HIPAA, etc.)
+- **Describe relational concepts**
+  - Features of relational data
+  - Normalization and why it is used
+  - Common SQL statements
+  - Common database objects
+- **Describe relational Azure data services**
+  - The Azure SQL family: Azure SQL Database, Azure SQL Managed Instance and SQL Server on Azure Virtual Machines
+  - Azure database services for open-source database systems
 
 ### 3. Describe Considerations for Working with Non-relational Data on Azure (15-20%)
-- **Non-relational Data Concepts**
-  - Key-value stores, document databases
-  - Column-family databases, graph databases
-  - Time series data
-- **Non-relational Data Services on Azure**
-  - Azure Cosmos DB and its APIs
-  - Azure Table Storage
-  - Azure Blob Storage
-  - Azure Files
-- **Data Consistency Models**
-  - Strong consistency, eventual consistency
-  - Consistency levels in Azure Cosmos DB
+- **Describe the capabilities of Azure storage**
+  - Features of Azure Blob storage
+  - Features of Azure Files
+  - Features of Azure Table storage
+- **Describe the capabilities and features of Azure Cosmos DB**
+  - Use cases for Azure Cosmos DB
+  - Azure Cosmos DB APIs
 
 ### 4. Describe an Analytics Workload on Azure (25-30%)
-- **Data Ingestion and Processing**
-  - Batch vs real-time ingestion
-  - Azure Data Factory
-  - Azure Stream Analytics
-  - Azure Event Hubs
-  - Azure IoT Hub
-- **Analytical Data Stores**
-  - Data warehouses vs data lakes
-  - Azure Synapse Analytics
-  - Azure Data Lake Storage
-  - Azure Analysis Services
-- **Analytics and Visualization**
-  - Power BI capabilities
-  - Azure Databricks
-  - HDInsight
-  - Real-time analytics scenarios
+- **Describe common elements of large-scale analytics**
+  - Considerations for data ingestion and processing
+  - Options for analytical data stores
+  - Microsoft cloud services for large-scale analytics, including Azure Databricks and Microsoft Fabric
+- **Describe considerations for real-time data analytics**
+  - The difference between batch and streaming data
+  - Microsoft cloud services for real-time analytics
+- **Describe data visualization in Microsoft Power BI**
+  - Capabilities of Power BI
+  - Features of data models in Power BI
+  - Appropriate visualizations for data
 
 ## Study Tips
 
