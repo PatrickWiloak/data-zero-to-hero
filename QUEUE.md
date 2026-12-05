@@ -197,10 +197,11 @@ Also: link the new guide from `resources/certification-roadmap-data-analyst.md` 
 
 ## Q-007: DP-900 guide - add Microsoft Fabric and data roles, match the study guide outline
 
-- status: approved
+- status: done
 - added: 2026-12-04
 - source: TODO.md line 67 "2026-12-15 Re-verify the 8 fact-sheets (DP-900, Confluent x2, GCP x2, MongoDB x3) (2026-05-03) on vendor pages" (DP-900 content only), docs/freshness.md (azure/dp-900 at 2026-05-03), Microsoft DP-900 study guide read 2026-12-04
 - allow: `exams/azure/dp-900/README.md`, `exams/azure/dp-900/fact-sheet.md`, `exams/azure/dp-900/notes/analytics-workloads-azure.md`, `exams/azure/dp-900/notes/core-data-concepts.md`
+- result: 2026-12-05 loop/queue-q-007 (not pushed) - done-when + gate passed, reviewer approved: Domains match the July 21, 2026 study guide; the Fabric and RTI facts match the two Fabric pages; the Stream Analytics a
 
 ### Spec
 
