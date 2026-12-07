@@ -31,7 +31,7 @@ Working task list for **data-zero-to-hero** (Data Zero to Hero, https://data.nob
 
 - [x] 2026-11-07 Cross-site learning paths (7 routes, `learn/learning-paths.md`, byte-identical in all four repos, linked from which-site, learn hub and home). Pushed and live (checked 2026-11-24).
 - [ ] 2026-12-07 re-verify every link in `learn/learning-paths.md` against each repo's `git ls-files` (script: loop the URLs through the four trees) and the matching certs against current exam codes.
-- [ ] Judge 2026-11-21: rerun `build-dbt-project.md` on the current dbt release; if dbt v2 is the pip default by then, retest and update the pinned `dbt-core<2`. ✏️ 2026-11-06 early read: dbt-core is 1.12.6, so the `<2` pin holds; guide not rerun yet.
+- [ ] Judge 2026-12-13: rerun `build-dbt-project.md` on the current dbt release; if dbt v2 is the pip default by then, retest and update the pinned `dbt-core<2`. ✏️ 2026-11-06 early read: dbt-core is 1.12.6, so the `<2` pin holds; guide not rerun yet. ✏️ 2026-12-06 (todo-sweep): re-dated 2026-12-13 - rerunning the guide needs python/dbt, which this loop lacks; needs a manual rerun.
 - [x] 2026-11-06 lychee (#7, 11-02): 0 real 404s; 2 dead hosts removed. The rest are cloud.google.com refusing the runner.
 - [x] 2026-11-07 "Check yourself" sections (3-4 questions, collapsed answers) added to all 29 `learn/concepts/` pages; strict build renders the `<details>` blocks. Pushed (checked 2026-11-24). New concept pages should get one too.
 - [ ] Next concept candidates (backup/PITR done 2026-11-07): Query plans, Spark shuffles and skew, and semantic layers now have long-form pages under `resources/troubleshooting/` and `resources/architecture-patterns/`; a 5-minute concept page each would still help.)
@@ -92,7 +92,7 @@ Plan: [docs/content-gaps-2026-11-07.md](docs/content-gaps-2026-11-07.md). Cert i
 - [ ] Judge 2027-01-15: recheck the Data Analyst Associate exam page and guide for a revision (the guide's update table shows terminology changes in Oct 2026).
 - [x] 2026-11-07 Wave 5: Databricks Associate Developer for Apache Spark guide added (exam page and guide read; PySpark examples run locally on 4.3.0; not run or not checked on a docs page: JDBC, Spark Connect, stateful UDF API names, Databricks-specific Spark Connect behaviour, pandas-on-Spark behaviour details).
 - [ ] Judge 2027-01-15: recheck the Spark Developer exam page and guide for a revision, and rerun the note examples on the then-current PySpark.
-- [ ] 2026-11-21 MongoDB Associate Data Modeler: validity and retake rules are not published on the exam page; read the Certification Program Guide (gated download on learn.mongodb.com) and fill `exams/mongodb/associate-data-modeler/fact-sheet.md`. Also Google Associate Data Practitioner has no stated total validity (renewal FAQ only); recheck.
+- [ ] 2026-11-21 MongoDB Associate Data Modeler: validity and retake rules are not published on the exam page; read the Certification Program Guide (gated download on learn.mongodb.com) and fill `exams/mongodb/associate-data-modeler/fact-sheet.md`. Also Google Associate Data Practitioner has no stated total validity (renewal FAQ only); recheck. ✏️ 2026-12-06: needs Patrick - download the gated Certification Program Guide on learn.mongodb.com (login/form needed, not fetchable read-only) and share the validity and retake rules; Google recheck not done.
 
 ## Content gaps (2026-11-25 review)
 
