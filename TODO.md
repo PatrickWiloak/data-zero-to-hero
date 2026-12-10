@@ -6,7 +6,7 @@ Working task list for **data-zero-to-hero** (Data Zero to Hero, https://data.nob
 
 ## llms.txt (2026-12-09)
 
-- [ ] 2026-12-10 (Claude) after the deploy, check `curl -sI https://data.noblerworks.com/llms.txt` is 200 and the key-facts numbers match the home page; then tick engineering-standards TODO (llms.txt, rule 8).
+- [x] ✅ 2026-12-09 live, 200. Was: 2026-12-10 (Claude) after the deploy, check `curl -sI https://data.noblerworks.com/llms.txt` is 200 and the key-facts numbers match the home page; then tick engineering-standards TODO (llms.txt, rule 8).
 
 ## Search pruning (2026-12-02)
 
