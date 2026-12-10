@@ -4,6 +4,10 @@ Working task list for **data-zero-to-hero** (Data Zero to Hero, https://data.nob
 
 ---
 
+## llms.txt (2026-12-09)
+
+- [ ] 2026-12-10 (Claude) after the deploy, check `curl -sI https://data.noblerworks.com/llms.txt` is 200 and the key-facts numbers match the home page; then tick engineering-standards TODO (llms.txt, rule 8).
+
 ## Search pruning (2026-12-02)
 
 - [ ] 2027-01-13 Judge: Search Console `sc-domain:noblerworks.com`, pages on data.noblerworks.com with impressions in the last 14 days vs 161 (2026-11-17..30). Still mostly "Crawled - currently not indexed" (URL Inspection)? Prune deeper: zero-impression `resources/` leaves next.
@@ -31,7 +35,7 @@ Working task list for **data-zero-to-hero** (Data Zero to Hero, https://data.nob
 ## Content (2026-10-21 expansion)
 
 - [x] 2026-11-07 Cross-site learning paths (7 routes, `learn/learning-paths.md`, byte-identical in all four repos, linked from which-site, learn hub and home). Pushed and live (checked 2026-11-24).
-- [ ] 2026-12-07 re-verify every link in `learn/learning-paths.md` against each repo's `git ls-files` (script: loop the URLs through the four trees) and the matching certs against current exam codes.
+- [x] ✅ 2026-12-09 cloud's 12-01 check (79 URLs 200, AI-103/DVA-C03 swap) ported; file byte-identical in all four. Was: 2026-12-07 re-verify every link in `learn/learning-paths.md` against each repo's `git ls-files` (script: loop the URLs through the four trees) and the matching certs against current exam codes.
 - [ ] Judge 2026-12-13: rerun `build-dbt-project.md` on the current dbt release; if dbt v2 is the pip default by then, retest and update the pinned `dbt-core<2`. ✏️ 2026-11-06 early read: dbt-core is 1.12.6, so the `<2` pin holds; guide not rerun yet. ✏️ 2026-12-06 (todo-sweep): re-dated 2026-12-13 - rerunning the guide needs python/dbt, which this loop lacks; needs a manual rerun.
 - [x] 2026-11-06 lychee (#7, 11-02): 0 real 404s; 2 dead hosts removed. The rest are cloud.google.com refusing the runner.
 - [x] 2026-11-07 "Check yourself" sections (3-4 questions, collapsed answers) added to all 29 `learn/concepts/` pages; strict build renders the `<details>` blocks. Pushed (checked 2026-11-24). New concept pages should get one too.
