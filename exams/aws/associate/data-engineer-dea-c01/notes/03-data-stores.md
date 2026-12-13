@@ -197,6 +197,57 @@ For exam purposes: **Parquet** is the right answer for almost any "optimize Athe
 
 ---
 
+## Locks in Redshift and RDS
+
+Exam guide skill 2.1.6 asks you to manage locks that stop others reaching data.
+
+### Amazon Redshift
+
+- The `LOCK` command takes a table-level lock in ACCESS EXCLUSIVE mode. It only means something inside a transaction block.
+- While the lock is held, reads and writes on the table from other transactions or sessions wait.
+- The lock is released when the transaction that ran `LOCK` completes.
+- Some DDL, such as DROP TABLE and TRUNCATE, also creates exclusive locks that prevent reads.
+- Every lock conflict is written to the `STL_TR_CONFLICT` table.
+
+```sql
+begin;
+lock sales;
+-- reload or rebuild the table here
+commit;  -- the lock is released when the transaction completes
+```
+
+**[📖 Redshift LOCK](https://docs.aws.amazon.com/redshift/latest/dg/r_LOCK.html)** - lock mode, transaction blocks and conflict logging
+
+Finding what is blocked:
+
+| Object | What it shows |
+|---|---|
+| `STV_LOCKS` | All current table updates. Visible only to superusers. |
+| `SVV_TRANSACTIONS` | Open transactions and lock contention |
+| `STL_TR_CONFLICT` | A log of lock conflicts |
+
+**[📖 STV_LOCKS](https://docs.aws.amazon.com/redshift/latest/dg/r_STV_LOCKS.html)** - current table locks and where to look for contention
+
+### RDS and Aurora PostgreSQL
+
+This part is about the PostgreSQL engine (RDS for PostgreSQL and Aurora PostgreSQL). Other engines have their own locking.
+
+- `SELECT ... FOR UPDATE` locks the rows it returns. Other transactions cannot lock, change or delete them until the current transaction ends.
+- PostgreSQL detects deadlocks and aborts one of the transactions so the others can finish.
+- The best defence is to have every application take locks on multiple objects in a consistent order.
+
+**[📖 PostgreSQL explicit locking](https://www.postgresql.org/docs/current/explicit-locking.html)** - row locks, deadlock detection and lock ordering
+
+For step-by-step diagnosis, see [Deadlocks and lock waits](../../../../../resources/troubleshooting/deadlocks-and-lock-waits.md).
+
+#### Lock exam triggers
+
+- "Stop other sessions reading a Redshift table while it is reloaded" → `LOCK` inside a transaction block
+- "Find what is blocking a Redshift load" → `STV_LOCKS` and `SVV_TRANSACTIONS`, conflict history in `STL_TR_CONFLICT`
+- "Stop two workers updating the same row in PostgreSQL" → `SELECT ... FOR UPDATE` inside a transaction
+
+---
+
 ## Catalog and lake governance
 
 ### AWS Glue Data Catalog
@@ -240,6 +291,55 @@ For exam purposes: **Parquet** is the right answer for almost any "optimize Athe
 
 ---
 
+## Vector indexes and vector stores
+
+Exam guide skills 2.1.3, 2.1.8 and 2.4.6 cover vector index types, HNSW on Aurora PostgreSQL and vectorization.
+
+### Vectorization with an Amazon Bedrock knowledge base
+
+Source data is split into chunks, and each chunk is converted to an embedding and written to a vector index. At query time the user's query is converted to a vector too, and the index returns the chunks most similar to it.
+
+**[📖 How Amazon Bedrock knowledge bases work](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html)** - chunking, embeddings and retrieval
+
+### Index types
+
+| Index | Idea | Trade-off |
+|---|---|---|
+| HNSW | A layered graph; search hops toward the query | Fast, high recall, memory-hungry, slower to build |
+| IVF | Cluster vectors; search only the nearest clusters | Less memory, recall depends on how many clusters you probe |
+
+For the pipeline side (embedding, chunking, where vectors can live), see [Vector databases for data engineers](../../../../../learn/concepts/vector-databases-for-data-engineers.md).
+
+### Aurora PostgreSQL with pgvector
+
+- Vector support comes from the `pgvector` extension.
+- HNSW indexing needs `pgvector` 0.5.0 or higher.
+- An Aurora PostgreSQL cluster can be the vector store for a Bedrock knowledge base.
+
+```sql
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE INDEX ON bedrock_integration.bedrock_kb USING hnsw (embedding vector_cosine_ops);
+```
+
+**[📖 Aurora PostgreSQL as a Bedrock knowledge base](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html)** - pgvector version, table shape and HNSW index
+
+### Amazon MemoryDB
+
+- Exam guide skill 2.1.3 names MemoryDB for fast key/value pair access.
+- MemoryDB vector search offers two index algorithms. Flat is brute force and exact, but slow on large indexes. HNSW is approximate and much faster.
+- MemoryDB does not list IVF.
+
+**[📖 MemoryDB vector search overview](https://docs.aws.amazon.com/memorydb/latest/devguide/vector-search-overview.html)** - Flat and HNSW index algorithms
+
+#### Vector exam triggers
+
+- "Similarity search on embeddings in an existing PostgreSQL database" → Aurora PostgreSQL with `pgvector` and an HNSW index
+- "Exact nearest neighbours on a small vector set in MemoryDB" → Flat index
+- "Fast approximate search on a large vector set" → HNSW
+- "Turn documents into embeddings for retrieval without building the pipeline" → Amazon Bedrock knowledge base
+
+---
+
 ## When to pick which store
 
 | Workload | Store |
@@ -252,6 +352,7 @@ For exam purposes: **Parquet** is the right answer for almost any "optimize Athe
 | Microsecond reads | DAX (in front of DynamoDB) |
 | Search and log analytics | OpenSearch |
 | Caching | ElastiCache |
+| Vector similarity search | Aurora PostgreSQL with pgvector, or MemoryDB |
 | Graph | Neptune |
 | Time series | Timestream |
 | Wide-column on Hadoop ecosystem | HBase on EMR |
