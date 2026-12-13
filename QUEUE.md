@@ -243,10 +243,11 @@ Covered elsewhere: exams/azure/dp-900/fact-sheet.md (short data roles section wi
 
 ## Q-008: DEA-C01 data stores note - add vector indexes and database locks from Domain 2
 
-- status: approved
+- status: done
 - added: 2026-12-11
 - source: Search Console 28 days: /exams/aws/associate/data-engineer-dea-c01/notes/03-data-stores, 46 impressions, position 7.8, 0 clicks; AWS DEA-C01 exam guide Domain 2 read 2026-12-11 (skills 2.1.3, 2.1.6, 2.1.8, 2.4.6)
 - allow: `exams/aws/associate/data-engineer-dea-c01/notes/03-data-stores.md`
+- result: 2026-12-13 loop/queue-q-008 (not pushed) - done-when + gate passed, reviewer approved: Both sections match the six vendor pages and the repo's HNSW/IVF table, stay inside the allowlisted file, remove nothing
 
 ### Spec
 
