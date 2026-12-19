@@ -1,5 +1,5 @@
 ---
-last-updated: 2026-12-13
+last-updated: 2026-12-19
 difficulty: intermediate
 reading-time: 9 min
 ---
@@ -80,7 +80,7 @@ The shuffle sends every row with the same key to the same task. All 600,000 `gue
 | Task with `guest` | about 640,000 |
 | Each other task | about 40,000 |
 
-The job takes as long as the slowest task, so you wait for 640,000 rows of work while nine executors sit idle. Adding more executors does not help, because the hot key cannot be split by a plain hash. That is the signature of skew: **more hardware does nothing**.
+The job takes as long as the slowest task, so you wait for 640,000 rows of work while the nine other tasks have finished and their cores sit idle. Adding more executors does not help, because the hot key cannot be split by a plain hash. That is the signature of skew: **more hardware does nothing**.
 
 A join has no shortcut here, because every `guest` order row must be shuffled to meet its match. A plain `SUM` group-by on the same key would be softened by the partial aggregation described above, since each first-stage task sends just one `guest` row. Skew hurts joins the most.
 
@@ -107,7 +107,7 @@ Typical culprits are `NULL`, placeholder values like `'unknown'` or `-1`, test a
 
 **1. Remove the hot key if it is junk.** `NULL` never matches in an inner join anyway, so filter it out before the join and handle it separately if you need those rows. Fixing the data beats any Spark trick.
 
-**2. Broadcast the small side.** If one side of the join is small, Spark can send a copy to every executor and skip the shuffle entirely. No shuffle means no skew. Spark does this automatically for tables under `spark.sql.autoBroadcastJoinThreshold` (10 MB by default), or you can ask for it:
+**2. Broadcast the small side.** If one side of the join is small, Spark can send a copy to every executor and skip the shuffle entirely. No shuffle means no skew. Spark does this automatically when its size estimate for a table is under `spark.sql.autoBroadcastJoinThreshold` (10 MB by default), or you can ask for it:
 
 ```python
 # PySpark (Spark 3.x)
@@ -181,7 +181,7 @@ I did not run any of the code on this page. The code and the described behaviour
 
 ## Official docs
 
-- **[📖 Spark SQL performance tuning](https://spark.apache.org/docs/latest/sql-performance-tuning.html)** - broadcast joins, adaptive query execution, skew join settings and defaults
+- **[📖 Spark SQL performance tuning](https://spark.apache.org/docs/latest/sql-performance-tuning.html)** - broadcast joins, adaptive query execution, skew join settings and defaults (Spark 4.3.0 docs, checked 2026-12-19)
 - **[📖 Spark RDD programming guide: Shuffle operations](https://spark.apache.org/docs/latest/rdd-programming-guide.html#shuffle-operations)** - what a shuffle is and why it is expensive
 - **[📖 Spark configuration](https://spark.apache.org/docs/latest/configuration.html)** - shuffle and memory settings
 

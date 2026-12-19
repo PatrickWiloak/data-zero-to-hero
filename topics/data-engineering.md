@@ -35,6 +35,7 @@ The shape nearly every data platform ends up with, whatever the vendor names. Th
 - [Batch vs streaming](../learn/concepts/batch-vs-streaming.md) - event time, watermarks, and when streaming is not worth it
 - [Data modeling for analytics](../learn/concepts/data-modeling-for-analytics.md) - star schemas, grain, slowly changing dimensions
 - [File formats and partitioning](../learn/concepts/file-formats-and-partitioning.md) - Parquet, pruning, small files, and the bill
+- [Spark shuffles and data skew](../learn/concepts/spark-shuffles-and-skew.md) - what a shuffle costs, spotting skew, AQE and salting
 - [Data pipelines and orchestration](../learn/concepts/data-pipelines-and-orchestration.md) - DAGs, retries, backfills, the silent zero
 - [Data quality and lineage](../learn/concepts/data-quality-and-lineage.md) - the assertions that catch a wrong number before a dashboard does
 - [Change data capture](../learn/concepts/change-data-capture.md) - reading the database log instead of re-reading tables

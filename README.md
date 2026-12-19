@@ -62,7 +62,7 @@ Built for **every kind of technologist**, across 21 role-targeted learning paths
 
 [![Visit the website](https://img.shields.io/badge/Visit_the_website-data.noblerworks.com-0891b2?style=for-the-badge&logo=googlechrome&logoColor=white)](https://data.noblerworks.com/)
 
-**[→ data.noblerworks.com](https://data.noblerworks.com/)** - full-text search across all 0.8M words, dark mode, mobile-friendly.
+**[→ data.noblerworks.com](https://data.noblerworks.com/)** - full-text search across all 0.9M words, dark mode, mobile-friendly.
 
 </div>
 
@@ -136,7 +136,7 @@ See the **[CHANGELOG](./CHANGELOG.md)** for the rolling history. Recent batches:
 ## 🎯 What's Inside This Repository?
 
 - ✅ **[Data from Scratch](./learn/data-from-scratch.md)** - eight phases from zero to a data role
-- ✅ **[29 concept pages](./learn/concepts/)** - SQL joins, window functions, indexes, transactions, OLTP vs OLAP, replication and sharding, SQL vs NoSQL, ETL vs ELT, CDC, batch vs streaming, windows and watermarks, warehouses vs lakes vs lakehouses, modeling and slowly changing dimensions, dbt, partitioning, orchestration, quality, governance, data contracts, vector databases
+- ✅ **[31 concept pages](./learn/concepts/)** - SQL joins, window functions, indexes, transactions, OLTP vs OLAP, replication and sharding, SQL vs NoSQL, ETL vs ELT, CDC, batch vs streaming, windows and watermarks, warehouses vs lakes vs lakehouses, modeling and slowly changing dimensions, dbt, partitioning, orchestration, quality, governance, data contracts, vector databases
 - ✅ **28 certification study guides** across 7 providers, with 2,000+ embedded vendor doc links
 - ✅ **[5 cross-pillar topic indexes](./topics/)** - databases, data engineering, streaming, analytics and BI, data governance
 - ✅ **5 cross-cloud service comparisons** - databases, warehouses, messaging and queues, ETL and orchestration, BI tools
@@ -213,7 +213,7 @@ Other career paths live on the sibling sites: [cloud, DevOps and platform roadma
 
 - **Certifications:** 28
 - **Providers:** 7
-- **Concept pages:** 29
+- **Concept pages:** 31
 - **Service comparisons:** 5
 - **Architecture patterns:** 9
 - **Hands-on projects:** 8
@@ -233,7 +233,7 @@ data-zero-to-hero/
 ├── STUDY-HUB.md (full per-provider navigation)
 ├── CHANGELOG.md
 ├── learn/                # plain-English learning content
-│   ├── concepts/         # 29 bite-size concept pages
+│   ├── concepts/         # 31 bite-size concept pages
 │   ├── data-from-scratch.md
 │   └── glossary.md
 ├── exams/                # 28 certs across 7 providers

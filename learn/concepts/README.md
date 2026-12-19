@@ -34,6 +34,7 @@ If you want exam coverage, head back to the [Study Hub](../../STUDY-HUB.md).
 | [SQL joins explained](./sql-joins-explained.md) | A join dropped rows or doubled a total and nothing errored |
 | [Window functions explained](./window-functions-explained.md) | You need "latest row per key", running totals or rankings |
 | [Indexes explained](./indexes-explained.md) | A query got slow as the table grew |
+| [Query plans and EXPLAIN](./query-plans-and-explain.md) | A query is slow and you want to see what the database actually did |
 | [Transactions and ACID](./transactions-and-acid.md) | You want to know what isolation levels actually allow |
 | [OLTP vs OLAP](./oltp-vs-olap.md) | You're asking why analytics doesn't run on the app database |
 | [Replication and sharding](./replication-and-sharding.md) | One database server is no longer enough |
@@ -52,6 +53,7 @@ If you want exam coverage, head back to the [Study Hub](../../STUDY-HUB.md).
 | [Slowly changing dimensions](./slowly-changing-dimensions.md) | Last year's report changed when a customer moved |
 | [Analytics engineering and dbt](./analytics-engineering-and-dbt.md) | Your transformation SQL needs tests and code review |
 | [File formats and partitioning](./file-formats-and-partitioning.md) | A query is slow or a warehouse bill is high |
+| [Spark shuffles and data skew](./spark-shuffles-and-skew.md) | One Spark task runs for an hour while the rest finished in seconds |
 | [Warehouse cost control](./warehouse-cost-control.md) | The bill moved and nobody knows why |
 | [Feature stores for data engineers](./feature-stores-for-data-engineers.md) | A data scientist asked for an online store and a point-in-time join |
 

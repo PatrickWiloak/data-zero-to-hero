@@ -1,5 +1,5 @@
 ---
-last-updated: 2026-12-06
+last-updated: 2026-12-19
 difficulty: intermediate
 reading-time: 10 min
 ---
@@ -44,7 +44,7 @@ EXPLAIN ANALYZE DELETE FROM orders WHERE order_date < DATE '2020-01-01';
 ROLLBACK;
 ```
 
-`BUFFERS` adds how many data pages came from memory (`shared hit`) and how many had to be read in (`read`).
+`BUFFERS` adds how many data pages came from memory (`shared hit`) and how many had to be read in (`read`). From PostgreSQL 18, `EXPLAIN ANALYZE` includes `BUFFERS` automatically; on 16 and 17 you ask for it as above.
 
 ## Anatomy of a plan
 
@@ -60,7 +60,7 @@ flowchart BT
 
 The plan for the query above, drawn bottom to top. Two scans feed a hash join, the join feeds an aggregate, and the aggregate returns the result. Each box is one line of `EXPLAIN` output.
 
-Here is what PostgreSQL might print for it. **The numbers are invented for teaching and were not produced by a real run.** The shape and the field names are what PostgreSQL prints.
+Here is what PostgreSQL might print for it. **The numbers are invented for teaching and were not produced by a real run.** The shape and the field names are what PostgreSQL 16 prints. PostgreSQL puts the estimate and the `actual` part on one line; they are split over two lines here to fit the page. From PostgreSQL 18, actual rows print with two decimals (`rows=248113.00`) because they are per-loop averages, and index scans add an `Index Searches` line.
 
 ```text
 HashAggregate  (cost=18450.10..18450.15 rows=5 width=40)
@@ -172,10 +172,10 @@ After fixing the estimate, run `EXPLAIN ANALYZE` again. With a correct row count
 
 ## Things that make plans confusing
 
-- **Parallel plans.** A `Gather` node with `Workers Launched: 2` runs part of the plan in several processes. Per-node numbers below it are per worker. Read the PostgreSQL docs on this before comparing row counts.
+- **Parallel plans.** A `Gather` node with `Workers Launched: 2` runs part of the plan in several processes. Per-node numbers below it are averages per process, and `loops` counts the workers plus the leader, so multiply as usual for total rows. The processes run at the same time, so summed time is not elapsed time. Read the PostgreSQL docs on this before comparing row counts.
 - **Caching.** A second run is often faster because pages are now in memory. `BUFFERS` shows this as `shared hit` instead of `read`. Compare plans on rows and buffers, not only milliseconds.
 - **Parameters.** A prepared statement can reuse a plan built for different values. A plan that is right for a rare value can be wrong for a common one.
-- **Other engines look different.** MySQL 8 prints `EXPLAIN ANALYZE` as an indented tree with `actual time`, `rows` and `loops`. SQL Server shows a graphical plan, with "Actual Number of Rows" and "Estimated Number of Rows" per operator. Warehouses such as Snowflake and BigQuery show a query profile or stage timeline instead. The questions in this page carry over; the vocabulary changes.
+- **Other engines look different.** MySQL 8 prints `EXPLAIN ANALYZE` as an indented tree of iterators, each with an estimated `cost` and `rows` beside `actual time`, `rows` and `loops`. SQL Server shows a graphical plan with estimated and actual row counts on each operator. Warehouses such as Snowflake and BigQuery show a query profile or stage timeline instead. The questions in this page carry over; the vocabulary changes.
 
 ## Common mistakes
 
@@ -190,10 +190,10 @@ I did not run any of these queries for this page. The plan output above is illus
 
 ## Official docs
 
-- **[📖 PostgreSQL: Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html)** - reading plans, cost units, estimated versus actual rows, `loops`, `BUFFERS`
+- **[📖 PostgreSQL: Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html)** - reading plans, cost units, estimated versus actual rows, `loops`, `BUFFERS` (PostgreSQL 19 docs, checked 2026-12-19: `ANALYZE` now turns on `BUFFERS` and actual rows print with two decimals)
 - **[📖 PostgreSQL: Planner statistics](https://www.postgresql.org/docs/current/planner-stats.html)** - how estimates are made, extended statistics for correlated columns
 - **[📖 PostgreSQL: EXPLAIN command reference](https://www.postgresql.org/docs/current/sql-explain.html)** - options such as `ANALYZE` and `BUFFERS`, and the warning that `ANALYZE` executes the statement
-- **[📖 MySQL 8.4: EXPLAIN statement](https://dev.mysql.com/doc/refman/8.4/en/explain.html)** - plan output and `EXPLAIN ANALYZE`
+- **[📖 MySQL 8.4: EXPLAIN statement](https://dev.mysql.com/doc/refman/8.4/en/explain.html)** - plan output and `EXPLAIN ANALYZE`, which always uses the tree format (checked 2026-12-19)
 
 ## What to look at next
 

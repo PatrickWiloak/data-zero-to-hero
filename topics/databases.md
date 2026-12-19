@@ -26,6 +26,7 @@ flowchart LR
 - [SQL joins explained](../learn/concepts/sql-joins-explained.md) - join types, fan-out, and how engines execute joins
 - [Window functions explained](../learn/concepts/window-functions-explained.md) - latest row per key, running totals, rankings
 - [Indexes explained](../learn/concepts/indexes-explained.md) - B-trees, composite and covering indexes, reading a plan
+- [Query plans and EXPLAIN](../learn/concepts/query-plans-and-explain.md) - reading EXPLAIN ANALYZE in PostgreSQL and MySQL, estimates vs actuals
 - [Transactions and ACID](../learn/concepts/transactions-and-acid.md) - isolation levels, write skew, MVCC
 - [OLTP vs OLAP](../learn/concepts/oltp-vs-olap.md) - row stores vs column stores, and why both exist
 - [Replication and sharding](../learn/concepts/replication-and-sharding.md) - replicas, failover, shard keys, distributed SQL
