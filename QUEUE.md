@@ -289,3 +289,31 @@ Covered elsewhere: learn/concepts/vector-databases-for-data-engineers.md (generi
 - `bash .github/scripts/validate-frontmatter.sh`
 - `python3 .github/scripts/check-internal-links.py`
 - `python3 .github/scripts/check-code-fences.py`
+
+## Q-009: psql command cheat sheet - connect, inspect, run files, copy
+
+- status: approved
+- added: 2026-12-29
+- source: docs/content-gaps-2026-11-25.md Wave 5 "Command cheat sheets (one page each ...): psql, DuckDB CLI, dbt, Kafka CLI, PySpark" and its gap table line 36 "No SQL/CLI cheat sheets (DuckDB, dbt, psql, kafka CLI, PySpark)" (this item is the psql page only)
+- allow: `resources/psql-cheat-sheet.md`, `learn/day-one/local-practice-database.md`
+
+### Spec
+
+Create `resources/psql-cheat-sheet.md`: a one-page reference (front matter with `last-updated: 2026-12-29`, `difficulty: beginner`, `reading-time: 5 min`; an H1; a two-line intro; a `Tested:` line saying on which PostgreSQL image and date the commands were run) with these sections, each a small table or code block: (1) `## Connect` with the flags `-h`, `-U`, `-d`, and `-c` / `-f`, plus the Docker form `docker exec -it practice-pg psql -U postgres` used in the day-one page; (2) `## Look around` with `\l`, `\dn`, `\dt`, `\di`, `\d table_name`, `\conninfo`; (3) `## Run SQL from a file or a one-liner` (`-f file.sql`, `-c 'select 1'`, `\i file.sql`, `\o file`); (4) `## Load and export CSV` with `\copy` (client-side, versus server-side `COPY`); (5) `## Get help and leave` with `\h` and `\q`. The builder must run every command in the page against a local `postgres` Docker container and say so on the page; drop any command it cannot run. Vendor facts come only from https://www.postgresql.org/docs/current/app-psql.html (fetched 2026-12-29): `\d name` shows "all columns, their types, the tablespace (if not the default) and any special attributes such as `NOT NULL` or defaults"; `\l` lists "the databases in the server and show their names, owners, character set encodings, and access privileges"; `\dn` "Lists schemas (namespaces)"; `\conninfo` "Outputs information about the current database connection"; `\copy` "Performs a frontend (client) copy"; `\i` "Reads input from the file filename and executes it as though it had been typed on the keyboard"; `\o` "Arranges to save future query results to the file filename or pipe future results to the shell command command"; `\q` "Quits the psql program"; `\h` "Gives syntax help on the specified SQL command"; `-c` "Specifies that psql is to execute the given command string"; `-f` "Read commands from the file filename, rather than standard input". Do not state anything about `\x`, `\timing` or `\?` unless the builder fetches the page's later text and quotes it. End with `## Related` linking `../learn/day-one/local-practice-database.md` and `./troubleshooting/deadlocks-and-lock-waits.md`.
+
+Also edit `learn/day-one/local-practice-database.md` to add one link to the new sheet at the end of line 152.
+
+Covered elsewhere: learn/day-one/local-practice-database.md (line 136 `psql -f`, line 150 `\copy` note, line 152 interactive prompt, `\q` and `\d orders`: three lines of use, no reference), resources/hands-on-projects/backup-and-restore-drill.md (psql -c and -tc inside a drill), resources/hands-on-projects/debezium-cdc-to-lakehouse.md (psql heredocs inside a lab), resources/troubleshooting/deadlocks-and-lock-waits.md (two-session psql runs), resources/troubleshooting/replication-lag.md (psql -c calls), resources/interview-prep/dba-interview.md (line 297 mentions two psql sessions), exams/gcp/cloud-database-engineer/notes/database-security-and-compliance.md (psql in a security note), docs/content-gaps-2026-11-25.md (the gap table). `git ls-files resources` shows no cheat-sheet page; each page above uses psql in passing and none lists the meta-commands. Searched: 'psql', 'cheat sheet' across the repo.
+
+> learn/day-one/local-practice-database.md:152: To get an interactive prompt, run `docker exec -it practice-pg psql -U postgres`, type queries ending in `;`, and `\q` to leave. `\d orders` describes the table.
+> docs/content-gaps-2026-11-25.md:96: - **Command cheat sheets** (one page each, or one page with a section per tool): psql, DuckDB CLI, dbt,
+
+### Done when
+
+- `test -f resources/psql-cheat-sheet.md`
+- `grep -qF '## Load and export CSV' resources/psql-cheat-sheet.md`
+- `grep -qF 'frontend (client) copy' resources/psql-cheat-sheet.md`
+- `grep -qF 'psql-cheat-sheet.md' learn/day-one/local-practice-database.md`
+- `python3 .github/scripts/check-internal-links.py`
+- `python3 .github/scripts/check-code-fences.py`
+- `bash .github/scripts/validate-frontmatter.sh`
