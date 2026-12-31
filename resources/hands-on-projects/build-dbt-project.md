@@ -17,7 +17,7 @@ Build a tested star schema with dbt: staging models over raw data, a Type 2 cust
 **Difficulty:** Intermediate
 **Prerequisites:** SQL, Python 3.10+, git. Read [Analytics engineering and dbt](../../learn/concepts/analytics-engineering-and-dbt.md). The design thinking behind the model is in [Design a star schema](./design-star-schema.md).
 **Cost:** Free. Runs locally on DuckDB; the last step shows how to point it at a cloud warehouse.
-**Tested:** 2026-10-21 with dbt Core 1.12, dbt-duckdb and dbt_utils 1.4 (`dbt build`: 28 passed). dbt v2 is the default for new installs; see [Analytics engineering and dbt](../../learn/concepts/analytics-engineering-and-dbt.md#dbt-versions-and-products) before mixing the two.
+**Tested:** 2026-12-30 with dbt Core 1.12.8, dbt-duckdb 1.12.0 and dbt_utils 1.4.2 (`dbt build`: 28 passed, no deprecation warnings; first run 2026-10-21 on 1.12). dbt v2 is the default for new installs; see [Analytics engineering and dbt](../../learn/concepts/analytics-engineering-and-dbt.md#dbt-versions-and-products) before mixing the two.
 
 ---
 
@@ -339,27 +339,28 @@ models:
       - name: date_key
         data_type: integer
         data_tests:
-          - relationships: { to: ref('dim_date'), field: date_key }
+          - relationships: { arguments: { to: ref('dim_date'), field: date_key } }
       - name: customer_key
         data_type: varchar
         data_tests:
           - not_null
-          - relationships: { to: ref('dim_customers'), field: customer_key }
+          - relationships: { arguments: { to: ref('dim_customers'), field: customer_key } }
       - name: product_key
         data_type: varchar
         data_tests:
-          - relationships: { to: ref('dim_products'), field: product_key }
+          - relationships: { arguments: { to: ref('dim_products'), field: product_key } }
       - name: quantity
         data_type: integer
       - name: revenue
         data_type: decimal(12,2)
         data_tests:
-          - dbt_utils.accepted_range: { min_value: 0 }
+          - dbt_utils.accepted_range: { arguments: { min_value: 0 } }
       - name: allocated_shipping
         data_type: decimal(12,2)
     data_tests:
       - dbt_utils.unique_combination_of_columns:
-          combination_of_columns: [order_id, line_no]
+          arguments:
+            combination_of_columns: [order_id, line_no]
 
   - name: dim_customers
     columns:
@@ -367,7 +368,7 @@ models:
         data_tests: [unique, not_null]
       - name: segment
         data_tests:
-          - accepted_values: { values: [hobbyist, commuter, pro] }
+          - accepted_values: { arguments: { values: [hobbyist, commuter, pro] } }
 
   - name: dim_products
     columns:

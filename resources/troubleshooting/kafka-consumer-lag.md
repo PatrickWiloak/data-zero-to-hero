@@ -8,7 +8,7 @@ reading-time: 15 min
 
 Consumer lag is how far a consumer group is behind the end of a topic, counted in messages. It is the first number to check when a streaming pipeline is late. This guide shows how to read it, what it looks like when a single hot key skews the load, and what to change. The commands were run for real against Apache Kafka 4.3.1 in Docker; the output is pasted from that run. Managed-service metrics are listed at the end and were **not** run.
 
-**Tested:** 2026-11-07 with `apache/kafka:latest` (reported version 4.3.1), one broker in KRaft mode, the bundled command-line tools. Background: [Queues vs streams](../../learn/concepts/queues-vs-streams.md) and [Build a streaming pipeline](../hands-on-projects/build-streaming-pipeline.md).
+**Tested:** 2026-11-07 with `apache/kafka:4.3.1` (pinned 2026-12-30; it was `latest` on the test day), one broker in KRaft mode, the bundled command-line tools. Background: [Queues vs streams](../../learn/concepts/queues-vs-streams.md) and [Build a streaming pipeline](../hands-on-projects/build-streaming-pipeline.md).
 
 ---
 
@@ -175,7 +175,7 @@ Vendor-documented starting points, **not run** for this guide.
 ## Reproduce it yourself
 
 ```bash
-docker run -d --name kafka apache/kafka:latest
+docker run -d --name kafka apache/kafka:4.3.1
 sleep 12
 K="docker exec kafka /opt/kafka/bin"; B="--bootstrap-server localhost:9092"
 $K/kafka-topics.sh $B --create --topic orders --partitions 3
