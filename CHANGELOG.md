@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [2027-01-01] - Pages shared with the Cloud site point Google at one copy
+
+### Changed
+
+- 62 pages whose text is the same on cloud.noblerworks.com (mostly the AWS service notes) now name the cloud copy as canonical and are out of this site's sitemap. The pages stay here and still work; the change is for search engines, which were indexing few or none of the copies. List: `.github/site/canonical-cloud.txt`.
+
 ## [2026-12-02] - Search index pruned; exam pages link to gitGood practice
 
 ### Changed
