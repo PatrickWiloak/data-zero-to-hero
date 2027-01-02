@@ -259,7 +259,7 @@ Or for simpler thresholds: **Lambda consumer** on KDS that emits metrics and tri
 | Dead letter queue | SQS DLQ on Lambda async / SNS / Step Functions |
 | Idempotency | Idempotency keys; Iceberg merge-on-read |
 | Retries with backoff | Step Functions Retry; SDK retries |
-| Circuit breakers | Custom Lambda logic; AWS App Mesh |
+| Circuit breakers | Custom Lambda logic; ECS Service Connect outlier detection (App Mesh retired 2026-09-30) |
 | Replay | Kinesis retention (24h-365d); replay from S3 archive |
 | Multi-region DR | Aurora Global Database; S3 CRR; DynamoDB Global Tables; Redshift cross-region snapshot copy |
 

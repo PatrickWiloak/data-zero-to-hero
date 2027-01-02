@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [2027-01-02] - AWS App Mesh is no longer taught as current
+
+### Changed
+
+- AWS ended support for App Mesh on September 30, 2026 ([AWS notice](https://docs.aws.amazon.com/app-mesh/latest/userguide/what-is-app-mesh.html)). The ECS, EKS and Fargate pages now say so and point to ECS Service Connect, or Istio or Linkerd on EKS; the App Mesh controller examples are gone. Same wording as the Cloud site. Also fixed: the Data Engineer Associate notes' circuit-breaker row.
+
 ## [2027-01-01] - Pages shared with the Cloud site point Google at one copy
 
 ### Changed
